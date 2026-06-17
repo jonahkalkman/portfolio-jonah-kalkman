@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRightIcon } from "lucide-react";
+import { ArrowRightIcon, MailIcon } from "lucide-react";
 import { linkHoverLine } from "../lib/linkStyles";
 
 export default function WorkTogetherSection() {
@@ -13,6 +13,16 @@ export default function WorkTogetherSection() {
           I&apos;m always looking for new opportunities to work with brands and
           clients. If you have a project in mind, feel free to contact me.
         </p>
+      </div>
+      {/* email */}
+      <div className="flex flex-row items-center gap-2 justify-start">
+        <span className="text-base md:text-lg font-dm-sans">Mail me at</span>
+        <Link
+          href="mailto:jonah@jkagency.nl"
+          className="text-base md:text-lg font-dm-sans hover:opacity-50 transition-opacity duration-300 underline"
+        >
+          jonah@jkagency.nl
+        </Link>
       </div>
       <Link
         href="mailto:jonah@jkagency.nl"
