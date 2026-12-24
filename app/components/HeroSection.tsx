@@ -25,11 +25,11 @@ export default function HeroSection() {
       <div className="flex flex-col justify-center gap-8 md:gap-10 lg:col-span-7">
         <div className="flex flex-col gap-4 md:gap-6">
           {/* The negative margin lines the letters up with the grid. */}
-          <h2 className="type-display -ml-[0.03em] text-4xl md:text-6xl lg:text-[min(5vw,5rem,10svh)]">
+          <h1 className="type-display -ml-[0.03em] text-4xl md:text-6xl lg:text-[min(5vw,5rem,10svh)]">
             <RevealText stagger={50}>
               Creative developer die design laat werken
             </RevealText>
-          </h2>
+          </h1>
           <p className="max-w-[min(44ch,85%)] text-lg md:text-xl tracking-tight text-pretty">
             <RevealText delay={250}>
               Ik bouw snelle websites en apps voor merken en bureaus, van het

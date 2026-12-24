@@ -26,7 +26,7 @@ const logos: readonly Logo[] = [
   },
   {
     src: "/images/ncm-logo.png",
-    alt: "Nationaal Cooperatie Museum",
+    alt: "Nationaal Coöperatie Museum",
     href: "https://cooperatie-museum.nl/",
   },
   {
@@ -74,7 +74,7 @@ export default function ClientLogos() {
   return (
     <section className="flex flex-col gap-8 pb-16 md:pb-24 lg:gap-10 lg:pb-36">
       <RevealOnScroll
-        as="h2"
+        as="p"
         fade
         className="text-center text-base font-normal text-balance"
       >
@@ -95,7 +95,7 @@ export default function ClientLogos() {
               <Image
                 className="w-24 md:w-28 h-10 md:h-12 object-contain grayscale opacity-60 group-hover:scale-105 transition-all duration-500"
                 src={logo.src}
-                alt={logo.alt}
+                alt={index >= logos.length ? "" : logo.alt}
                 width={200}
                 height={100}
               />

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { SITE_URL, openGraph } from "./lib/site";
 import "./globals.css";
 
 const dmSans = localFont({
@@ -19,8 +20,20 @@ const dmSans = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Jonah Kalkman | Creative Developer",
-  description: "Creative developer voor web en mobiele apps",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Jonah Kalkman | Freelance creative developer in Rotterdam",
+    template: "%s | Jonah Kalkman",
+  },
+  description:
+    "Freelance creative developer in Rotterdam. Ik bouw snelle websites en apps voor merken en bureaus met React, Next.js en React Native, van idee tot livegang.",
+  // Relative, so every page points to its own address.
+  alternates: { canonical: "./" },
+  openGraph: openGraph(
+    "home",
+    "Jonah Kalkman, freelance creative developer in Rotterdam",
+  ),
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

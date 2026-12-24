@@ -9,7 +9,9 @@ import ProjectTransition from "../../components/ProjectTransition";
 import RevealOnScroll from "../../components/RevealOnScroll";
 import RevealText from "../../components/RevealText";
 import WorkTogetherSection from "../../components/WorkTogetherSection";
+import JsonLd from "../../components/JsonLd";
 import { projects } from "../../lib/projects";
+import { PERSON_ID, SITE_URL, openGraph, personJsonLd } from "../../lib/site";
 
 export const dynamicParams = false;
 
@@ -24,9 +26,15 @@ export async function generateMetadata({
   const project = projects.find((item) => item.slug === slug);
   if (!project) return {};
 
+  const stack =
+    project.stack &&
+    ` met ${new Intl.ListFormat("nl").format(project.stack)}`;
+
   return {
-    title: `${project.title} | Jonah Kalkman`,
-    description: project.description,
+    title: project.title,
+    description: `${project.description} ${project.role} door Jonah Kalkman${stack ?? ""}.`,
+    // Each project needs its own image in public/images/share.
+    openGraph: openGraph(project.slug, project.image.alt),
   };
 }
 
@@ -40,6 +48,7 @@ export default async function ProjectPage({
   const project = projects[index];
   const others = [1, 2].map((step) => projects[(index + step) % projects.length]);
   const { image, detailImage } = project;
+  const url = `${SITE_URL}/work/${project.slug}`;
   const specs = [
     { label: "Stack", value: project.stack?.join(", ") },
     { label: "Rol", value: project.role },
@@ -48,6 +57,34 @@ export default async function ProjectPage({
 
   return (
     <div className="overflow-x-clip">
+      <JsonLd
+        graph={[
+          {
+            "@type": "CreativeWork",
+            "@id": `${url}#project`,
+            url,
+            name: project.title,
+            description: project.about,
+            image: `${SITE_URL}${image.src}`,
+            inLanguage: "nl",
+            creator: { "@id": PERSON_ID },
+            ...(project.website && { sameAs: project.website }),
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { name: "Home", item: SITE_URL },
+              { name: "Projecten", item: `${SITE_URL}/work` },
+              { name: project.title, item: url },
+            ].map((crumb, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              ...crumb,
+            })),
+          },
+          personJsonLd,
+        ]}
+      />
       <main className="container mx-auto px-4 md:px-10">
         <Header />
 
