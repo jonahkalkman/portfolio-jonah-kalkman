@@ -1,20 +1,36 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
+import Button from "./Button";
+import { EMAIL, SOCIALS } from "../lib/contact";
 import { isNavLinkActive, navLinks } from "../lib/navLinks";
 import { useNavLocation } from "../lib/useNavLocation";
-import { linkActive, linkHoverLine } from "../lib/linkStyles";
+
+/** Position in the opening sequence, used for the delay in globals.css. */
+const step = (i: number) => ({ "--menu-step": i }) as CSSProperties;
 
 export default function MobileMenu() {
   const { pathname, hash } = useNavLocation();
   const [isOpen, setIsOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
 
+  const expanded = isOpen && !isClosing;
+
   const closeMenu = () => setIsClosing(true);
 
+  /** The router skips the scroll when the address already has this hash. */
+  const closeMenuAndScroll = (href: string) => {
+    closeMenu();
+    const target = document.getElementById(href.split("#")[1] ?? "");
+    if (target && window.location.hash === `#${target.id}`) {
+      requestAnimationFrame(() => target.scrollIntoView());
+    }
+  };
+
   const toggleMenu = () => {
-    if (isOpen) {
+    if (isOpen && !isClosing) {
       closeMenu();
       return;
     }
@@ -31,24 +47,30 @@ export default function MobileMenu() {
   };
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!expanded) return;
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsClosing(true);
+    };
+    window.addEventListener("keydown", onKeyDown);
+
     return () => {
       document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
     };
-  }, [isOpen]);
+  }, [expanded]);
 
   return (
     <div className="relative z-120 md:hidden">
       <button
         type="button"
-        aria-expanded={isOpen}
+        aria-expanded={expanded}
         aria-controls="mobile-menu-panel"
-        aria-label={isOpen ? "Menu sluiten" : "Menu openen"}
-        className="mobile-menu-toggle relative z-210 text-foreground hover:opacity-50 transition-opacity duration-300"
+        aria-label={expanded ? "Menu sluiten" : "Menu openen"}
+        className="mobile-menu-toggle relative z-210 block text-foreground transition-opacity duration-300 hover:opacity-50"
         onClick={toggleMenu}
       >
         <span className="mobile-menu-icon" aria-hidden>
@@ -61,27 +83,90 @@ export default function MobileMenu() {
       {isOpen ? (
         <nav
           id="mobile-menu-panel"
-          className={`fixed inset-0 z-200 flex min-h-dvh flex-col bg-background px-4 pt-24 pb-8 ${
+          className={`mobile-menu-panel fixed inset-0 z-200 flex h-dvh flex-col justify-between gap-8 overflow-y-auto bg-background px-4 pt-5 pb-8 ${
             isClosing ? "mobile-menu-panel--closing" : "mobile-menu-panel--open"
           }`}
           onAnimationEnd={handlePanelAnimationEnd}
         >
-          <div className="flex flex-1 flex-col items-start justify-end gap-5">
-            {navLinks.map((link) => {
+          {/* Same place as the name in the header underneath. */}
+          <span aria-hidden="true" className="text-xl leading-6 font-medium tracking-tight">
+            Jonah Kalkman
+          </span>
+
+          <ul className="flex flex-col">
+            {navLinks.map((link, i) => {
               const active = isNavLinkActive(link.href, pathname, hash);
+              const samePage = link.href.split("#")[0] === pathname;
 
               return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`mobile-menu-link type-display text-4xl ${linkHoverLine} ${active ? linkActive : ""}`}
-                  aria-current={active ? "page" : undefined}
-                  onClick={closeMenu}
-                >
-                  {link.label}
-                </Link>
+                <li key={link.href} className="relative">
+                  <span
+                    aria-hidden="true"
+                    style={step(i)}
+                    className="mobile-menu-line-in absolute inset-x-0 top-0 h-px bg-foreground/15"
+                  />
+                  <Link
+                    href={link.href}
+                    className="flex items-center justify-between gap-4 py-4 transition-opacity duration-300 active:opacity-60"
+                    aria-current={active ? "page" : undefined}
+                    // To another page, the menu stays until that page is there
+                    // and then wipes away as part of the page transition.
+                    onClick={
+                      samePage ? () => closeMenuAndScroll(link.href) : undefined
+                    }
+                  >
+                    <span className="-my-1 overflow-hidden py-1">
+                      <span
+                        style={step(i)}
+                        className="mobile-menu-label type-display flex items-center gap-3 text-4xl"
+                      >
+                        {link.label}
+                        {active && (
+                          <span className="size-2 rounded-full bg-accent" />
+                        )}
+                      </span>
+                    </span>
+                    <span
+                      style={step(i)}
+                      className="mobile-menu-thumb relative h-14 w-20 shrink-0 overflow-hidden"
+                    >
+                      <Image
+                        src={link.image}
+                        alt=""
+                        fill
+                        sizes="10rem"
+                        loading="eager"
+                        className="object-cover"
+                        style={{ objectPosition: link.imagePosition }}
+                      />
+                    </span>
+                  </Link>
+                </li>
               );
             })}
+          </ul>
+
+          <div
+            style={step(navLinks.length)}
+            className="mobile-menu-fade flex flex-wrap items-center justify-between gap-4"
+          >
+            <Button href={`mailto:${EMAIL}`} className="whitespace-nowrap">
+              Plan een gesprek
+            </Button>
+            <ul className="flex gap-4">
+              {SOCIALS.map((social) => (
+                <li key={social.href}>
+                  <Link
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="py-2 active:opacity-60"
+                  >
+                    {social.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </nav>
       ) : null}

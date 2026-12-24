@@ -12,7 +12,7 @@ export default function Header() {
       <div className="hero-fade container mx-auto flex items-center justify-between px-4 py-5 md:px-10">
         <div className="flex flex-1 items-center">
           <Link href="/" className="group/logo relative">
-            <span className="block text-base font-medium tracking-tight transition-transform duration-500 group-hover/logo:translate-x-10 group-focus-visible/logo:translate-x-10 motion-reduce:transition-none">
+            <span className="block text-xl leading-6 font-medium tracking-tight transition-transform duration-500 group-hover/logo:translate-x-10 group-focus-visible/logo:translate-x-10 motion-reduce:transition-none">
               Jonah Kalkman
             </span>
             {/* Absolute, so the photo never changes the header layout. The name

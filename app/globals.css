@@ -159,12 +159,15 @@ body {
     animation-delay: 0s !important;
   }
 
+  /* Not `none`: closing waits for the end of the animation. */
   .mobile-menu-panel--open,
   .mobile-menu-panel--closing,
-  .mobile-menu-link {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
+  .mobile-menu-line-in,
+  .mobile-menu-label,
+  .mobile-menu-thumb,
+  .mobile-menu-fade {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
   }
 
   .mobile-menu-line {
@@ -224,69 +227,96 @@ body {
   transform: rotate(-45deg);
 }
 
+/* The menu wipes down over the page. Then the lines draw, the labels slide up
+   from behind a mask and the photos unroll, one row after the other. */
+.mobile-menu-panel {
+  view-transition-name: mobile-menu;
+}
+
 .mobile-menu-panel--open {
-  animation: mobile-menu-in 0.35s var(--ease-quint) both;
+  animation: mobile-menu-wipe 0.6s var(--ease-quint) both;
 }
 
 .mobile-menu-panel--closing {
-  animation: mobile-menu-out 0.3s ease-in both;
+  animation: mobile-menu-wipe-out 0.45s cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 
-.mobile-menu-panel--open .mobile-menu-link {
-  opacity: 0;
-  animation: mobile-menu-link-in 0.4s var(--ease-quint) forwards;
+.mobile-menu-line-in,
+.mobile-menu-label,
+.mobile-menu-thumb,
+.mobile-menu-fade {
+  animation: 0.8s var(--ease-quint) both;
+  animation-delay: calc(0.15s + var(--menu-step, 0) * 0.07s);
 }
 
-.mobile-menu-panel--open .mobile-menu-link:nth-child(1) {
-  animation-delay: 0.08s;
+.mobile-menu-line-in {
+  transform-origin: left;
+  animation-name: mobile-menu-line-in;
 }
 
-.mobile-menu-panel--open .mobile-menu-link:nth-child(2) {
-  animation-delay: 0.14s;
+.mobile-menu-label {
+  animation-name: mobile-menu-label-in;
 }
 
-.mobile-menu-panel--open .mobile-menu-link:nth-child(3) {
-  animation-delay: 0.2s;
+.mobile-menu-thumb {
+  animation-name: mobile-menu-wipe;
 }
 
-.mobile-menu-panel--open .mobile-menu-link:nth-child(4) {
-  animation-delay: 0.26s;
+.mobile-menu-fade {
+  animation-name: mobile-menu-fade-in;
 }
 
-.mobile-menu-panel--open .mobile-menu-link:nth-child(5) {
-  animation-delay: 0.32s;
-}
-
-@keyframes mobile-menu-in {
+@keyframes mobile-menu-wipe {
   from {
-    opacity: 0;
-    transform: translateY(-6%);
+    clip-path: inset(0 0 100% 0);
   }
   to {
-    opacity: 1;
-    transform: translateY(0);
+    clip-path: inset(0);
   }
 }
 
-@keyframes mobile-menu-out {
+/* Its own keyframes: reusing the ones above would not restart the animation. */
+@keyframes mobile-menu-wipe-out {
   from {
-    opacity: 1;
-    transform: translateY(0);
+    clip-path: inset(0);
   }
   to {
-    opacity: 0;
-    transform: translateY(-6%);
+    clip-path: inset(0 0 100% 0);
   }
 }
 
-@keyframes mobile-menu-link-in {
+@keyframes mobile-menu-line-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes mobile-menu-label-in {
+  from {
+    transform: translateY(130%);
+  }
+}
+
+@keyframes mobile-menu-fade-in {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(1rem);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+}
+
+/* Opening another page: the menu wipes away to show it. */
+::view-transition-group(mobile-menu) {
+  animation: none;
+  z-index: 200;
+}
+
+::view-transition-old(mobile-menu) {
+  animation: mobile-menu-wipe-out 0.6s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(mobile-menu) {
+    display: none;
   }
 }
 
