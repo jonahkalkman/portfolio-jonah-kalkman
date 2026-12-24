@@ -20,7 +20,7 @@ const dmSans = localFont({
 
 export const metadata: Metadata = {
   title: "Jonah Kalkman | Creative Developer",
-  description: "Creative Developer",
+  description: "Creative developer voor web en mobiele apps",
 };
 
 export default function RootLayout({
@@ -30,17 +30,10 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="nl"
+      data-scroll-behavior="smooth"
       className={`${dmSans.variable} h-full antialiased`}
-      suppressHydrationWarning
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("theme");var d=t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d)}catch(e){}})();`,
-          }}
-        />
-      </head>
       <body className="min-h-full flex flex-col bg-background font-sans text-foreground">
         {children}
       </body>

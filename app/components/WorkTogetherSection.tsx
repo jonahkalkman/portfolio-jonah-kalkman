@@ -1,36 +1,42 @@
-import Link from "next/link";
-import { ArrowRightIcon, MailIcon } from "lucide-react";
-import { linkHoverLine } from "../lib/linkStyles";
+import Image from "next/image";
+import Button from "./Button";
+import RevealOnScroll from "./RevealOnScroll";
+import RevealText from "./RevealText";
+import { EMAIL } from "../lib/contact";
 
 export default function WorkTogetherSection() {
   return (
-    <section className="flex flex-col gap-6 py-20">
-      <div className="flex flex-col items-start gap-6">
-        <h2 className="text-4xl md:text-6xl font-dm-sans font-bold">
-          Let&apos;s work together
-        </h2>
-        <p className="text-base md:text-lg font-dm-sans w-full md:w-1/2">
-          I&apos;m always looking for new opportunities to work with brands and
-          clients. If you have a project in mind, feel free to contact me.
-        </p>
+    <section className="mt-16 ml-[calc(50%-50vw)] w-screen bg-accent text-white lg:mt-24">
+      <div className="container mx-auto grid grid-cols-1 items-start gap-x-4 gap-y-8 px-4 py-16 md:px-10 lg:grid-cols-12 lg:py-20">
+        {/* The top margin lines the photo up with the top of the letters. */}
+        <Image
+          src="/images/portrait.webp"
+          alt="Jonah Kalkman"
+          width={1633}
+          height={2061}
+          sizes="(min-width: 1024px) 17vw, 8rem"
+          className="aspect-square h-auto w-32 object-cover object-top lg:col-span-2 lg:mt-[calc(min(5vw,5rem)*0.1)] lg:w-full"
+        />
+        <div className="flex flex-col items-start gap-6 lg:col-span-10 lg:pl-8">
+          <RevealOnScroll as="h2" className="type-display max-w-[8em] text-4xl md:text-6xl lg:text-[min(5vw,5rem)]">
+            <RevealText stagger={50}>
+              Laten we samen iets bouwen
+            </RevealText>
+          </RevealOnScroll>
+          <RevealOnScroll as="p" className="max-w-[40ch] text-xl tracking-tight text-pretty">
+            <RevealText delay={250}>
+              Ik ben altijd op zoek naar nieuwe kansen om met merken en klanten te
+              werken. Heb je een project in gedachten? Neem gerust contact met me
+              op.
+            </RevealText>
+          </RevealOnScroll>
+          <RevealOnScroll fade delay={500}>
+            <Button href={`mailto:${EMAIL}`} inverse>
+              Plan een gesprek
+            </Button>
+          </RevealOnScroll>
+        </div>
       </div>
-      {/* email */}
-      <div className="flex flex-row items-center gap-2 justify-start">
-        <span className="text-base md:text-lg font-dm-sans">Mail me at</span>
-        <Link
-          href="mailto:jonah@jkagency.nl"
-          className="text-base md:text-lg font-dm-sans hover:opacity-50 transition-opacity duration-300 underline"
-        >
-          jonah@jkagency.nl
-        </Link>
-      </div>
-      <Link
-        href="mailto:jonah@jkagency.nl"
-        className="text-base md:text-lg font-dm-sans hover:opacity-50 transition-opacity duration-300 flex flex-row items-center gap-2"
-      >
-        <span className={linkHoverLine}>Get in touch</span>
-        <ArrowRightIcon className="w-4 h-4" />
-      </Link>
     </section>
   );
 }

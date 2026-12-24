@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { isNavLinkActive, navLinks } from "../lib/navLinks";
 import { useNavLocation } from "../lib/useNavLocation";
 import { linkActive, linkHoverLine } from "../lib/linkStyles";
-import ColorModeSwitchLoader from "./ColorModeSwitchLoader";
 
 export default function MobileMenu() {
   const { pathname, hash } = useNavLocation();
@@ -48,7 +47,7 @@ export default function MobileMenu() {
         type="button"
         aria-expanded={isOpen}
         aria-controls="mobile-menu-panel"
-        aria-label={isOpen ? "Close menu" : "Open menu"}
+        aria-label={isOpen ? "Menu sluiten" : "Menu openen"}
         className="mobile-menu-toggle relative z-210 text-foreground hover:opacity-50 transition-opacity duration-300"
         onClick={toggleMenu}
       >
@@ -67,7 +66,7 @@ export default function MobileMenu() {
           }`}
           onAnimationEnd={handlePanelAnimationEnd}
         >
-          <div className="flex flex-1 flex-col items-center justify-center gap-8">
+          <div className="flex flex-1 flex-col items-start justify-end gap-5">
             {navLinks.map((link) => {
               const active = isNavLinkActive(link.href, pathname, hash);
 
@@ -75,7 +74,7 @@ export default function MobileMenu() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`mobile-menu-link text-2xl ${linkHoverLine} ${active ? linkActive : ""}`}
+                  className={`mobile-menu-link type-display text-6xl ${linkHoverLine} ${active ? linkActive : ""}`}
                   aria-current={active ? "page" : undefined}
                   onClick={closeMenu}
                 >
@@ -83,9 +82,6 @@ export default function MobileMenu() {
                 </Link>
               );
             })}
-            <div className="mobile-menu-link">
-              <ColorModeSwitchLoader />
-            </div>
           </div>
         </nav>
       ) : null}

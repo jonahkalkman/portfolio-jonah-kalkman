@@ -1,24 +1,21 @@
 import Link from "next/link";
+import { SOCIALS } from "../lib/contact";
 
 export default function SocialLinks() {
   return (
-    <div className="flex flex-row items-center gap-4">
-      <Link
-        target="_blank"
-        rel="noopener noreferrer"
-        href="https://github.com/jonahkalkman"
-        className="text-foreground text-base md:text-lg font-dm-sans hover:opacity-50 transition-opacity duration-300 underline"
-      >
-        GitHub
-      </Link>
-      <Link
-        target="_blank"
-        rel="noopener noreferrer"
-        href="https://linkedin.com/in/jonahkalkman"
-        className="text-foreground text-base md:text-lg font-dm-sans hover:opacity-50 transition-opacity duration-300 underline"
-      >
-        LinkedIn
-      </Link>
-    </div>
+    <ul className="flex flex-wrap gap-x-3">
+      {SOCIALS.map((social) => (
+        <li key={social.href}>
+          <Link
+            href={social.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline decoration-1 underline-offset-4 hover:text-accent"
+          >
+            {social.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }

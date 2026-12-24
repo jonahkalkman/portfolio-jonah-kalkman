@@ -1,53 +1,90 @@
 import Image from "next/image";
 import Link from "next/link";
+import RevealOnScroll from "./RevealOnScroll";
 
-const logos = [
+type Logo = {
+  src: string;
+  alt: string;
+  href: string;
+};
+
+const logos: readonly Logo[] = [
   {
     src: "/images/tpw-logo.png",
-    darkSrc: "/images/tpw-white.png",
     alt: "The Perfect Wedding",
     href: "https://www.theperfectwedding.nl/",
   },
   {
     src: "/images/nnn-logo.png",
-    darkSrc: "/images/nnn-white.png",
     alt: "Nom Nom Nom",
     href: "https://www.nomnomnom.nl/",
   },
   {
     src: "/images/cwm-logo.png",
-    darkSrc: "/images/cwm-white.png",
     alt: "Café De Wilde Mossel",
     href: "https://www.cafedewildemossel.nl/",
   },
   {
     src: "/images/ncm-logo.png",
-    darkSrc: "/images/ncm-white.png",
     alt: "Nationaal Cooperatie Museum",
     href: "https://cooperatie-museum.nl/",
   },
   {
     src: "/images/bar-logo.png",
-    darkSrc: "/images/bar-white.png",
     alt: "Bar Alaska",
     href: "https://www.baralaska.nl/",
   },
   {
     src: "/images/eb-logo.png",
-    darkSrc: "/images/eb-white.png",
     alt: "Eurobrouwers",
     href: "https://www.eurobrouwers.nl/",
   },
-] as const;
+  {
+    src: "/images/marseille-logo.svg",
+    alt: "Café Marseille",
+    href: "https://cafemarseille.nl/",
+  },
+  {
+    src: "/images/smaakzin-logo.png",
+    alt: "Smaakzin",
+    href: "https://smaakzin.nl/",
+  },
+  {
+    src: "/images/orthoclear-logo.svg",
+    alt: "Ortho Clear",
+    href: "https://nl.ortho-clear.com/",
+  },
+  {
+    src: "/images/planetpod-logo.png",
+    alt: "Planetpod",
+    href: "https://www.planetpod.energy/",
+  },
+  {
+    src: "/images/framer-commerce-logo.svg",
+    alt: "Framer Commerce",
+    href: "https://framercommerce.com/",
+  },
+];
+
+// Four copies: the track scrolls by half its width (two copies), which is
+// wider than any screen, so the loop never shows a gap.
+const marqueeLogos = [...logos, ...logos, ...logos, ...logos];
 
 export default function ClientLogos() {
   return (
-    <div className="py-20">
-      <div className="client-logos-marquee relative flex w-full min-h-16 items-center overflow-hidden md:hidden">
+    <section className="flex flex-col gap-8 pb-24 lg:gap-10 lg:pb-36">
+      <RevealOnScroll
+        as="h2"
+        fade
+        className="text-center text-base font-normal text-balance"
+      >
+        Meer dan 50+ projecten met klanten zoals
+      </RevealOnScroll>
+      <div className="relative ml-[calc(50%-50vw)] flex w-screen items-center overflow-hidden py-2">
         <div className="client-logos-marquee-track">
-          {[...logos, ...logos].map((logo, index) => (
+          {marqueeLogos.map((logo, index) => (
             <Link
-              className="hover:blur-xs transition-all duration-500 group shrink-0 w-24 flex justify-center"
+              className="hover:blur-xs transition-all duration-500 group shrink-0 pr-12 md:pr-20 flex justify-center"
               href={logo.href}
               key={`${logo.src}-${index}`}
               target="_blank"
@@ -56,52 +93,18 @@ export default function ClientLogos() {
               tabIndex={index >= logos.length ? -1 : undefined}
             >
               <Image
-                className="w-full h-16 object-contain group-hover:scale-105 transition-all duration-500 block dark:hidden"
+                className="w-24 md:w-28 h-10 md:h-12 object-contain grayscale opacity-60 group-hover:scale-105 transition-all duration-500"
                 src={logo.src}
                 alt={logo.alt}
-                width={100}
-                height={100}
-              />
-              <Image
-                className="w-full h-16 object-contain group-hover:scale-105 transition-all duration-500 hidden dark:block"
-                src={logo.darkSrc}
-                alt={logo.alt}
-                width={100}
+                width={200}
                 height={100}
               />
             </Link>
           ))}
         </div>
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-12 bg-linear-to-r from-background to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-linear-to-l from-background to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-12 md:w-24 bg-linear-to-r from-background to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-12 md:w-24 bg-linear-to-l from-background to-transparent" />
       </div>
-
-      <div className="hidden md:flex flex-wrap flex-row items-center gap-20 justify-center">
-        {logos.map((logo) => (
-          <Link
-            className="hover:blur-xs transition-all duration-500 group"
-            href={logo.href}
-            key={logo.src}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="aspect-square object-contain h-20 group-hover:scale-105 transition-all duration-500 block dark:hidden"
-              src={logo.src}
-              alt={logo.alt}
-              width={100}
-              height={100}
-            />
-            <Image
-              className="aspect-square object-contain h-20 group-hover:scale-105 transition-all duration-500 hidden dark:block"
-              src={logo.darkSrc}
-              alt={logo.alt}
-              width={100}
-              height={100}
-            />
-          </Link>
-        ))}
-      </div>
-    </div>
+    </section>
   );
 }

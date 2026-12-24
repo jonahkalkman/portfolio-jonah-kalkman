@@ -1,8 +1,7 @@
 export const navLinks = [
-  { href: "/#services", label: "Services" },
-  { href: "/work", label: "Work" },
-  { href: "/about", label: "About" },
-  { href: "mailto:jonah@jkagency.nl", label: "Contact" },
+  { href: "/#services", label: "Diensten" },
+  { href: "/work", label: "Projecten" },
+  { href: "/about", label: "Over mij" },
 ] as const;
 
 export function isNavLinkActive(

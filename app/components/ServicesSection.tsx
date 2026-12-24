@@ -1,70 +1,68 @@
-import {
-  Briefcase,
-  Code,
-  Palette,
-  Smartphone,
-  type LucideIcon,
-} from "lucide-react";
+import Image from "next/image";
+import ParallaxFrame from "./ParallaxFrame";
+import RevealOnScroll from "./RevealOnScroll";
+import RevealText from "./RevealText";
 
-const services: {
-  title: string;
-  description: string;
-  icon: LucideIcon;
-}[] = [
+const services = [
   {
-    title: "Web Development",
+    title: "Webdevelopment",
     description:
-      "Fast, accessible websites and web apps built with React, Next.js, and TypeScript. From marketing sites to custom platforms.",
-    icon: Code,
+      "Snelle, toegankelijke websites en webapps gebouwd met React, Next.js en TypeScript. Van marketingsites tot maatwerkplatformen.",
   },
   {
-    title: "Mobile Apps",
+    title: "Mobiele apps",
     description:
-      "Native iOS and Android applications with React Native, sharing one codebase without compromising on performance or polish.",
-    icon: Smartphone,
+      "Native iOS- en Android-apps met React Native, vanuit één codebase en zonder concessies aan prestaties of afwerking.",
   },
   {
-    title: "Web Design",
+    title: "Webdesign",
     description:
-      "Translating brand identity and design into responsive, pixel-perfect interfaces that feel as good as they look.",
-    icon: Palette,
-  },
-  {
-    title: "Digital Products",
-    description:
-      "End-to-end delivery for brands and agencies. Bridging the gap between creative vision and working product.",
-    icon: Briefcase,
+      "Merkidentiteit en ontwerp vertaald naar responsieve, pixel-perfecte interfaces die net zo prettig voelen als ze eruitzien.",
   },
 ];
 
 export default function ServicesSection() {
   return (
-    <section
-      id="services"
-      className="flex flex-col gap-10 py-10 md:py-20"
-    >
-      <div className="flex flex-col items-start gap-2">
-        <h2 className="text-4xl font-dm-sans font-bold">Services</h2>
-        <p className="text-base md:text-lg font-dm-sans">
-          Creative development for web and mobile applications.
-        </p>
+    <section id="services" className="py-16 lg:py-32">
+      <div className="grid grid-cols-1 gap-x-4 gap-y-6 lg:grid-cols-12">
+        <RevealOnScroll as="h2" className="type-display text-5xl md:text-7xl lg:col-span-9 xl:text-8xl">
+          <RevealText stagger={50}>
+            Mijn diensten
+          </RevealText>
+        </RevealOnScroll>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 md:gap-10 gap-5">
-        {services.map((service) => {
-          return (
-            <div
+      <div className="mt-10 grid grid-cols-1 gap-x-4 gap-y-10 lg:mt-20 lg:grid-cols-12">
+        <ParallaxFrame className="aspect-3/2 w-full lg:col-span-7 lg:self-stretch">
+          <Image
+            src="/images/services-desk.webp"
+            alt="Jonah Kalkman aan het werk achter een beeldscherm op kantoor"
+            fill
+            sizes="(min-width: 1024px) 75vw, 125vw"
+            className="object-cover"
+          />
+        </ParallaxFrame>
+        <div className="flex flex-col justify-center lg:col-span-5 lg:pl-6">
+          {services.map((service) => (
+            <article
               key={service.title}
-              className="flex flex-col md:gap-3 border border-foreground/10 p-4 rounded-md"
+              className="flex flex-col gap-3 border-t border-foreground/15 py-8 first:border-t-0 first:pt-0 last:pb-0"
             >
-              <h3 className="text-base md:text-xl font-dm-sans font-bold">
-                {service.title}
-              </h3>
-              <p className="text-base md:text-lg font-dm-sans">
+              <RevealOnScroll as="h3" className="text-3xl font-medium tracking-[-0.04em] md:text-5xl lg:text-4xl xl:text-5xl">
+                <RevealText stagger={50}>
+                  {service.title}
+                </RevealText>
+              </RevealOnScroll>
+              <RevealOnScroll
+                as="p"
+                fade
+                delay={150}
+                className="max-w-[48ch] text-base text-pretty text-foreground/60"
+              >
                 {service.description}
-              </p>
-            </div>
-          );
-        })}
+              </RevealOnScroll>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
