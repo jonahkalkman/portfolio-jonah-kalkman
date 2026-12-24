@@ -72,7 +72,7 @@ const marqueeLogos = [...logos, ...logos, ...logos, ...logos];
 
 export default function ClientLogos() {
   return (
-    <section className="flex flex-col gap-8 pb-24 lg:gap-10 lg:pb-36">
+    <section className="flex flex-col gap-8 pb-16 md:pb-24 lg:gap-10 lg:pb-36">
       <RevealOnScroll
         as="h2"
         fade

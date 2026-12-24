@@ -14,10 +14,10 @@ const tools = [
 
 export default function ToolsSection() {
   return (
-    <section className="border-t border-foreground/15 py-16 lg:py-24">
+    <section className="border-t border-foreground/15 py-12 md:py-16 lg:py-24">
       <RevealOnScroll
         as="h2"
-        className="text-3xl font-medium tracking-[-0.04em] md:text-4xl"
+        className="text-2xl font-medium tracking-[-0.04em] md:text-4xl"
       >
         <RevealText stagger={50}>
           Skills <span className="text-foreground/60">en tools</span>
@@ -31,7 +31,7 @@ export default function ToolsSection() {
             delay={(i % 4) * 75}
             className="bg-foreground/4 px-4 py-3 lg:px-5 lg:py-4"
           >
-            <dt className="text-lg font-medium">{tool.name}</dt>
+            <dt className="text-base md:text-lg font-medium">{tool.name}</dt>
             <dd className="text-base text-foreground/60">{tool.use}</dd>
           </RevealOnScroll>
         ))}

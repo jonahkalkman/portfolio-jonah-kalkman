@@ -51,17 +51,17 @@ export default async function ProjectPage({
       <main className="container mx-auto px-4 md:px-10">
         <Header />
 
-        <section className="grid grid-cols-1 items-end gap-x-4 gap-y-10 pt-12 pb-16 lg:grid-cols-12 lg:pt-28 lg:pb-24">
+        <section className="grid grid-cols-1 items-end gap-x-4 gap-y-6 pt-6 pb-10 md:gap-y-10 md:pt-12 md:pb-16 lg:grid-cols-12 lg:pt-28 lg:pb-24">
           <RevealOnScroll
             as="h1"
-            className="type-display -ml-[0.03em] w-fit text-5xl text-balance md:text-7xl lg:col-span-7 lg:text-[min(7vw,7rem)]"
+            className="type-display -ml-[0.03em] w-fit text-4xl text-balance md:text-7xl lg:col-span-7 lg:text-[min(7vw,7rem)]"
           >
             <RevealText stagger={50}>{project.title}</RevealText>
           </RevealOnScroll>
           <div className="flex flex-col gap-6 lg:col-span-5">
             <RevealOnScroll
               as="p"
-              className="max-w-[44ch] text-xl tracking-tight text-pretty"
+              className="max-w-[44ch] text-lg md:text-xl tracking-tight text-pretty"
             >
               <RevealText delay={250}>{project.description}</RevealText>
             </RevealOnScroll>
@@ -95,18 +95,18 @@ export default async function ProjectPage({
           </ProjectTransition>
         </RevealOnScroll>
 
-        <section className="grid grid-cols-1 gap-x-4 gap-y-6 py-24 lg:grid-cols-12 lg:py-44">
+        <section className="grid grid-cols-1 gap-x-4 gap-y-4 py-16 md:gap-y-6 md:py-24 lg:grid-cols-12 lg:py-44">
           <RevealOnScroll
             as="h2"
             fade
-            className="text-lg text-foreground/60 lg:col-span-3 lg:pt-2"
+            className="text-base text-foreground/60 md:text-lg lg:col-span-3 lg:pt-2"
           >
             Over het project
           </RevealOnScroll>
-          <div className="flex flex-col items-start gap-10 lg:col-span-9">
+          <div className="flex flex-col items-start gap-6 md:gap-10 lg:col-span-9">
             <RevealOnScroll
               as="p"
-              className="max-w-[32ch] text-3xl font-medium tracking-[-0.04em] text-pretty md:text-5xl"
+              className="max-w-[32ch] text-2xl font-medium tracking-[-0.04em] text-pretty md:text-5xl"
             >
               <RevealText>{project.about}</RevealText>
             </RevealOnScroll>
@@ -116,7 +116,7 @@ export default async function ProjectPage({
                   href={project.website}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-lg"
+                  className="md:text-lg"
                 >
                   Bekijk website
                 </ArrowLink>
@@ -127,7 +127,7 @@ export default async function ProjectPage({
             // Lines up with the text above it.
             <RevealOnScroll
               fade
-              className="mt-14 lg:col-span-9 lg:col-start-4 lg:mt-32"
+              className="mt-10 md:mt-14 lg:col-span-9 lg:col-start-4 lg:mt-32"
             >
               <Image
                 className="h-auto w-full"
@@ -141,21 +141,21 @@ export default async function ProjectPage({
           )}
         </section>
 
-        <section className="flex flex-col gap-10 border-t border-foreground/15 py-20 lg:gap-14 lg:py-32">
+        <section className="flex flex-col gap-8 border-t border-foreground/15 py-12 md:gap-10 md:py-20 lg:gap-14 lg:py-32">
           <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-6">
             <RevealOnScroll
               as="h2"
-              className="type-display text-4xl md:text-6xl lg:text-[min(5vw,5rem)]"
+              className="type-display text-3xl md:text-6xl lg:text-[min(5vw,5rem)]"
             >
               <RevealText stagger={50}>Andere projecten</RevealText>
             </RevealOnScroll>
             <RevealOnScroll fade delay={250}>
-              <ArrowLink href="/work" className="text-lg">
+              <ArrowLink href="/work" className="md:text-lg">
                 Alle projecten
               </ArrowLink>
             </RevealOnScroll>
           </div>
-          <div className="grid grid-cols-1 gap-x-4 gap-y-12 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-x-4 gap-y-10 md:grid-cols-2">
             {others.map((other, i) => (
               <ProjectCard
                 key={other.slug}

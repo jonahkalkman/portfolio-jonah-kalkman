@@ -36,10 +36,10 @@ const skills = [
 
 export default function SkillsSection() {
   return (
-    <section className="border-t border-foreground/15 py-16 lg:py-24">
+    <section className="border-t border-foreground/15 py-12 md:py-16 lg:py-24">
       <RevealOnScroll
         as="h2"
-        className="text-3xl font-medium tracking-[-0.04em] md:text-4xl"
+        className="text-2xl font-medium tracking-[-0.04em] md:text-4xl"
       >
         <RevealText stagger={50}>Wat ik meebreng</RevealText>
       </RevealOnScroll>
@@ -51,11 +51,11 @@ export default function SkillsSection() {
             delay={(i % 2) * 100}
             className="flex flex-col gap-3 bg-foreground/4 p-6 lg:p-8 lg:pb-12"
           >
-            <dt className="flex items-center gap-3 text-2xl font-medium tracking-tight">
+            <dt className="flex items-center gap-3 text-lg md:text-2xl font-medium tracking-tight">
               <Icon aria-hidden="true" className="size-6 shrink-0 text-accent" />
               {title}
             </dt>
-            <dd className="max-w-[48ch] text-lg text-pretty text-foreground/60">
+            <dd className="max-w-[48ch] text-base md:text-lg text-pretty text-foreground/60">
               {description}
             </dd>
           </RevealOnScroll>

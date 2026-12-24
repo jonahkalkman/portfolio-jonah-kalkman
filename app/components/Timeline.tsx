@@ -24,11 +24,11 @@ export default function Timeline({
   return (
     <section
       id={id}
-      className="border-t border-foreground/15 py-16 lg:py-24"
+      className="border-t border-foreground/15 py-12 md:py-16 lg:py-24"
     >
       <RevealOnScroll
         as="h2"
-        className="text-3xl font-medium tracking-[-0.04em] md:text-4xl"
+        className="text-2xl font-medium tracking-[-0.04em] md:text-4xl"
       >
         <RevealText stagger={50}>{title}</RevealText>
       </RevealOnScroll>
@@ -36,7 +36,7 @@ export default function Timeline({
         {items.map((item) => (
           <li
             key={`${item.organization}-${item.title}`}
-            className="border-b border-dashed border-foreground/15 py-8 last:border-b-0 last:pb-0"
+            className="border-b border-dashed border-foreground/15 py-6 md:py-8 last:border-b-0 last:pb-0"
           >
             <RevealOnScroll fade className="flex items-start gap-4 md:gap-6">
               {item.logo ? (
@@ -56,7 +56,7 @@ export default function Timeline({
                 </span>
               )}
               <div className="flex flex-col gap-1">
-                <h3 className="text-xl font-medium tracking-tight text-balance md:text-2xl">
+                <h3 className="text-lg font-medium tracking-tight text-balance md:text-2xl">
                   {item.title} @ {item.organization}
                 </h3>
                 <p className="text-base text-foreground/60">
@@ -64,7 +64,7 @@ export default function Timeline({
                   {item.location ? ` · ${item.location}` : null}
                 </p>
                 {item.description && (
-                  <p className="mt-2 max-w-[64ch] text-lg text-pretty text-foreground/60">
+                  <p className="mt-2 max-w-[64ch] text-base md:text-lg text-pretty text-foreground/60">
                     {item.description}
                   </p>
                 )}

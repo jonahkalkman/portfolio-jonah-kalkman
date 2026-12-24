@@ -14,7 +14,8 @@ const OVERFLOW = 0.12;
  *
  * With `whole` there is no frame and no zoom: the content itself lags behind.
  * It starts in its normal place, so use this at the top of a page, and leave
- * some space below it to move into.
+ * some space below it to move into. It stays still on phones, where text
+ * follows right below it.
  */
 export default function ParallaxFrame({
   children,
@@ -79,7 +80,9 @@ export default function ParallaxFrame({
   if (whole) {
     return (
       <div ref={frameRef} className={className}>
-        <div ref={contentRef}>{children}</div>
+        <div ref={contentRef} className="max-md:transform-none!">
+          {children}
+        </div>
       </div>
     );
   }

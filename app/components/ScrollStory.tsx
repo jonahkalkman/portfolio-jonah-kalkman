@@ -53,7 +53,7 @@ export default function ScrollStory() {
             : "container sticky top-0 mx-auto grid h-screen content-center gap-x-4 gap-y-8 px-4 py-6 md:px-10 lg:grid-cols-12 lg:gap-y-28 [@media(min-height:750px)]:max-lg:gap-y-12"
         }
       >
-        <RevealOnScroll as="h2" className="type-display text-5xl md:text-7xl lg:col-span-9 xl:text-8xl">
+        <RevealOnScroll as="h2" className="type-display text-3xl md:text-7xl lg:col-span-9 xl:text-8xl">
           <RevealText stagger={50}>
             Van idee naar live, in vier stappen
           </RevealText>
@@ -91,7 +91,7 @@ export default function ScrollStory() {
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div className="flex flex-col gap-1">
-                    <h3 className="text-2xl font-medium tracking-tight md:text-3xl">
+                    <h3 className="text-xl font-medium tracking-tight md:text-3xl">
                       {step.title}
                     </h3>
                     <p className="max-w-[40ch] text-base text-pretty text-foreground/60">

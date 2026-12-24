@@ -21,16 +21,16 @@ const techstack = [
 
 export default function HeroSection() {
   return (
-    <section className="grid grid-cols-1 gap-x-4 gap-y-10 pt-8 pb-24 lg:grid-cols-12 lg:pt-12 lg:pb-36">
-      <div className="flex flex-col justify-center gap-10 lg:col-span-7">
-        <div className="flex flex-col gap-6">
+    <section className="grid grid-cols-1 gap-x-4 gap-y-8 pb-16 md:gap-y-10 md:pt-8 md:pb-24 lg:grid-cols-12 lg:pt-12 lg:pb-36">
+      <div className="flex flex-col justify-center gap-8 md:gap-10 lg:col-span-7">
+        <div className="flex flex-col gap-4 md:gap-6">
           {/* The negative margin lines the letters up with the grid. */}
           <h2 className="type-display -ml-[0.03em] text-4xl md:text-6xl lg:text-[min(5vw,5rem,10svh)]">
             <RevealText stagger={50}>
               Creative developer die design laat werken
             </RevealText>
           </h2>
-          <p className="max-w-[44ch] text-xl tracking-tight text-pretty">
+          <p className="max-w-[min(44ch,85%)] text-lg md:text-xl tracking-tight text-pretty">
             <RevealText delay={250}>
               Ik bouw snelle websites en apps voor merken en bureaus, van het
               eerste idee tot de livegang. Met oog voor design, soepele
@@ -43,7 +43,7 @@ export default function HeroSection() {
           className="hero-reveal flex flex-wrap items-center gap-x-4 gap-y-4 md:gap-x-6"
         >
           <Button href={`mailto:${EMAIL}`}>Plan een gesprek</Button>
-          <ArrowLink href="/work" className="text-lg">Bekijk mijn werk</ArrowLink>
+          <ArrowLink href="/work" className="md:text-lg">Bekijk mijn werk</ArrowLink>
         </div>
         <dl
           style={d(650)}
@@ -81,7 +81,10 @@ export default function HeroSection() {
         </dl>
       </div>
 
-      <ParallaxFrame whole className="lg:col-span-5 lg:self-start">
+      <ParallaxFrame
+        whole
+        className="max-md:order-first lg:col-span-5 lg:self-start"
+      >
         <Link
           href="/about"
           aria-label="Meer over mij"
@@ -91,7 +94,7 @@ export default function HeroSection() {
               Darkening is part of the filter, so it gets the same soft edge. */}
           <Image
             data-hero-image
-            className="aspect-3/4 h-auto w-full object-cover object-[58%_50%] transition-[filter] duration-700 ease-in-out will-change-[filter] group-hover:blur-md group-hover:brightness-90 group-focus-visible:blur-md group-focus-visible:brightness-90 lg:aspect-square"
+            className="aspect-square h-auto md:aspect-3/4 w-full object-cover object-[58%_50%] transition-[filter] duration-700 ease-in-out will-change-[filter] group-hover:blur-md group-hover:brightness-90 group-focus-visible:blur-md group-focus-visible:brightness-90 lg:aspect-square"
             src="/images/hero-desk.webp"
             alt="Jonah Kalkman aan het werk achter een computer"
             width={1633}

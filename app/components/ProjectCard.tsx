@@ -48,7 +48,7 @@ export default function ProjectCard({
           delay={delay + 100}
           className="flex flex-col gap-1"
         >
-          <Heading className="w-fit text-2xl font-medium tracking-[-0.04em] md:text-3xl">
+          <Heading className="w-fit text-xl font-medium tracking-[-0.04em] md:text-3xl">
             {project.title}
           </Heading>
           <p className="max-w-[48ch] text-base text-pretty text-foreground/60">

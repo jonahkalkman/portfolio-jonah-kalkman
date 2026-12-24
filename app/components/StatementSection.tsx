@@ -11,14 +11,14 @@ export default function StatementSection() {
         <SectionLabel>Over mij</SectionLabel>
       </RevealOnScroll>
       <div className="flex flex-col items-start gap-8 lg:col-span-9">
-        <RevealOnScroll as="p" className="text-3xl font-medium tracking-[-0.04em] text-pretty md:text-5xl">
+        <RevealOnScroll as="p" className="text-2xl font-medium tracking-[-0.04em] text-pretty md:text-5xl">
           <RevealText>
             Als freelance developer help ik merken hun visie tot
             leven te brengen met innovatieve oplossingen die ontwerp en
             functionaliteit samenbrengen.
           </RevealText>
         </RevealOnScroll>
-        <div className="flex max-w-[60ch] flex-col gap-4 text-lg text-pretty text-foreground/60">
+        <div className="flex max-w-[60ch] flex-col gap-4 text-base md:text-lg text-pretty text-foreground/60">
           <RevealOnScroll as="p">
             <RevealText delay={200} stagger={10}>
               Ik ben senior developer en werk als creative frontend developer bij{" "}
@@ -41,7 +41,7 @@ export default function StatementSection() {
           </RevealOnScroll>
         </div>
         <RevealOnScroll fade delay={300}>
-          <ArrowLink href="/about" className="text-lg">
+          <ArrowLink href="/about" className="md:text-lg">
             Meer over mij
           </ArrowLink>
         </RevealOnScroll>

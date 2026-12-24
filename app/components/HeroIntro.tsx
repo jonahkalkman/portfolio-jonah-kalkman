@@ -173,7 +173,7 @@ export default function HeroIntro({
                 height={963}
                 sizes="(min-width: 1024px) 75vw, 225vw"
                 priority
-                className="aspect-3/4 h-auto lg:aspect-square w-full object-cover object-[58%_50%] opacity-0"
+                className="aspect-square h-auto md:aspect-3/4 lg:aspect-square w-full object-cover object-[58%_50%] opacity-0"
               />
               <canvas
                 ref={canvasRef}

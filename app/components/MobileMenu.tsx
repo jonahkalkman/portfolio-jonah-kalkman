@@ -74,7 +74,7 @@ export default function MobileMenu() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`mobile-menu-link type-display text-6xl ${linkHoverLine} ${active ? linkActive : ""}`}
+                  className={`mobile-menu-link type-display text-4xl ${linkHoverLine} ${active ? linkActive : ""}`}
                   aria-current={active ? "page" : undefined}
                   onClick={closeMenu}
                 >
