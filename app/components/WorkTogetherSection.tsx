@@ -1,8 +1,7 @@
 import Image from "next/image";
-import Button from "./Button";
+import ContactButton from "./ContactButton";
 import RevealOnScroll from "./RevealOnScroll";
-import RevealText from "./RevealText";
-import { EMAIL } from "../lib/contact";
+import RevealWords from "./RevealWords";
 
 export default function WorkTogetherSection() {
   return (
@@ -18,22 +17,24 @@ export default function WorkTogetherSection() {
           className="aspect-square h-auto w-32 object-cover object-top lg:col-span-2 lg:mt-[calc(min(5vw,5rem)*0.1)] lg:w-full"
         />
         <div className="flex flex-col items-start gap-6 lg:col-span-10 lg:pl-8">
-          <RevealOnScroll as="h2" className="type-display max-w-[8em] text-3xl md:text-6xl lg:text-[min(5vw,5rem)]">
-            <RevealText stagger={50}>
-              Laten we samen iets bouwen
-            </RevealText>
-          </RevealOnScroll>
-          <RevealOnScroll as="p" className="max-w-[40ch] text-lg md:text-xl tracking-tight text-pretty">
-            <RevealText delay={250}>
-              Ik ben altijd op zoek naar nieuwe kansen om met merken en klanten te
-              werken. Heb je een project in gedachten? Neem gerust contact met me
-              op.
-            </RevealText>
-          </RevealOnScroll>
+          <RevealWords
+            as="h2"
+            stagger={50}
+            className="type-display max-w-[8em] text-3xl md:text-6xl lg:text-[min(5vw,5rem)]"
+          >
+            Laten we samen iets bouwen
+          </RevealWords>
+          <RevealWords
+            as="p"
+            delay={250}
+            className="max-w-[40ch] text-lg md:text-xl tracking-tight text-pretty"
+          >
+            Ik ben altijd op zoek naar nieuwe kansen om met merken en klanten te
+            werken. Heb je een project in gedachten? Neem gerust contact met me
+            op.
+          </RevealWords>
           <RevealOnScroll fade delay={500}>
-            <Button href={`mailto:${EMAIL}`} inverse>
-              Plan een gesprek
-            </Button>
+            <ContactButton inverse />
           </RevealOnScroll>
         </div>
       </div>

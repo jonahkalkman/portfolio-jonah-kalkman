@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import { oncePerFrame } from "../lib/oncePerFrame";
 
 /** Always show the header this close to the top of the page. */
 const TOP_ZONE = 80;
@@ -16,11 +17,9 @@ export default function HeaderBar({ children }: { children: ReactNode }) {
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
-    let raf = 0;
     let lastY = window.scrollY;
 
     const update = () => {
-      raf = 0;
       // Clamped, so the bounce at either end of the page doesn't count.
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const y = Math.max(0, Math.min(window.scrollY, max));
@@ -35,15 +34,13 @@ export default function HeaderBar({ children }: { children: ReactNode }) {
         lastY = y;
       }
     };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
+    const { request, cancel } = oncePerFrame(update);
 
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    request();
+    window.addEventListener("scroll", request, { passive: true });
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", request);
+      cancel();
     };
   }, []);
 

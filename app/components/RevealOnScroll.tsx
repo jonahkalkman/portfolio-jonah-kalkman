@@ -1,20 +1,13 @@
 "use client";
 
-import {
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-  type CSSProperties,
-  type ReactNode,
-} from "react";
-
-const noSubscription = () => () => {};
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { revealDelay } from "../lib/revealDelay";
+import { useIsNavigation } from "../lib/useIsNavigation";
 
 /**
- * Reveals its content once, when it scrolls into view: either by playing the
- * RevealText inside it, or with `fade` by fading everything in and up. The
- * hidden states are styled in globals.css (`data-reveal`).
+ * Reveals its content once, when it scrolls into view, by fading it in and up
+ * with `fade`. Without it, only plays the RevealText inside; use RevealWords for
+ * that. The hidden states are styled in globals.css (`data-reveal`).
  */
 export default function RevealOnScroll({
   as: Tag = "div",
@@ -31,7 +24,7 @@ export default function RevealOnScroll({
   delay?: number;
   /**
    * Show it right away after a navigation within the site. For images that
-   * already move into place through a ProjectTransition.
+   * already move into place, like ProjectImage.
    */
   freshLoadOnly?: boolean;
   className?: string;
@@ -40,13 +33,8 @@ export default function RevealOnScroll({
   const ref = useRef<
     HTMLDivElement & HTMLHeadingElement & HTMLParagraphElement
   >(null);
-  // False while hydrating a fresh page load, true after a navigation.
-  const inBrowser = useSyncExternalStore(
-    noSubscription,
-    () => true,
-    () => false,
-  );
-  const [shown, setShown] = useState(freshLoadOnly && inBrowser);
+  const isNavigation = useIsNavigation();
+  const [shown, setShown] = useState(freshLoadOnly && isNavigation);
 
   useEffect(() => {
     const el = ref.current;
@@ -73,9 +61,7 @@ export default function RevealOnScroll({
       ref={ref}
       data-reveal={shown ? "shown" : "hidden"}
       className={fade ? `fade-reveal ${className}` : className}
-      style={
-        fade ? ({ "--reveal-delay": `${delay}ms` } as CSSProperties) : undefined
-      }
+      style={fade ? revealDelay(delay) : undefined}
     >
       {children}
     </Tag>

@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { SOCIALS } from "../lib/contact";
+import SocialLinks from "./SocialLinks";
 
 export default function Footer() {
   return (
@@ -8,19 +7,10 @@ export default function Footer() {
       style={{ viewTransitionName: "site-footer" }}
     >
       <p>&copy; {new Date().getFullYear()} Jonah Kalkman</p>
-      <div className="flex items-center gap-6">
-        {SOCIALS.map((social) => (
-          <Link
-            key={social.href}
-            href={social.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-foreground/60 hover:text-foreground"
-          >
-            {social.label}
-          </Link>
-        ))}
-      </div>
+      <SocialLinks
+        className="flex items-center gap-6"
+        linkClassName="text-foreground/60 hover:text-foreground"
+      />
     </footer>
   );
 }

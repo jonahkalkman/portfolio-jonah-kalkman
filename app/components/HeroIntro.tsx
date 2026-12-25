@@ -1,42 +1,43 @@
 "use client";
 
 import Image from "next/image";
-import {
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-  type ReactNode,
-} from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { heroImage, heroImageCrop } from "../lib/heroImage";
 import { playRasterReveal } from "../lib/rasterReveal";
+import { prefersReducedMotion } from "../lib/reducedMotion";
+import { useIsNavigation } from "../lib/useIsNavigation";
 
 type Phase = "pending" | "moving" | "done";
 
-const noSubscription = () => () => {};
+/** Instant, because the page itself scrolls smoothly (globals.css). */
+const jumpToTop = () => window.scrollTo({ top: 0, behavior: "instant" });
+
+/** A fresh link to a section, like /#services, opens there. A reload doesn't. */
+const opensAtSection = () => {
+  const [entry] = performance.getEntriesByType(
+    "navigation",
+  ) as PerformanceNavigationTiming[];
+
+  return (
+    entry?.type !== "reload" &&
+    document.getElementById(window.location.hash.slice(1)) !== null
+  );
+};
+
+const nextFrame = () =>
+  new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
 
 /**
  * Wraps the page. Shows a white load screen on which the hero image builds up
- * from coarse blocks (WebGL), then flies that image into its place in the hero and reveals the rest.
- * Only plays when the site is opened on this page, not when navigating to it
- * from another page.
+ * from coarse blocks (WebGL), then flies that image into its place in the hero
+ * and reveals the rest. Only plays when the site is opened or reloaded on this
+ * page, not when navigating to it from another page.
  * Styling of the hidden/visible states lives in globals.css (`data-intro`).
  */
-export default function HeroIntro({
-  children,
-  className,
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
-  // False on the server and while hydrating (a fresh page load), true when
-  // first rendered in the browser (a navigation within the site).
-  const inBrowser = useSyncExternalStore(
-    noSubscription,
-    () => true,
-    () => false,
-  );
+export default function HeroIntro({ children }: { children: ReactNode }) {
+  const isNavigation = useIsNavigation();
   // Keeps the value of the first render.
-  const [skipIntro] = useState(inBrowser);
+  const [skipIntro] = useState(isNavigation);
   const [phase, setPhase] = useState<Phase>(skipIntro ? "done" : "pending");
   const [showOverlay, setShowOverlay] = useState(!skipIntro);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -50,21 +51,33 @@ export default function HeroIntro({
     let cancelled = false;
     const animations: Animation[] = [];
     let cancelReveal = () => {};
+    let followFrame = 0;
+
+    const unlockScroll = () => {
+      document.body.style.overflow = "";
+      window.history.scrollRestoration = "auto";
+    };
+    /** Shows the page without (the rest of) the intro. */
+    const showPage = () => {
+      setPhase("done");
+      setShowOverlay(false);
+      unlockScroll();
+    };
 
     const run = async () => {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        setPhase("done");
-        setShowOverlay(false);
-        return;
-      }
+      if (opensAtSection()) return showPage();
 
-      window.scrollTo(0, 0);
-      document.body.style.overflow = "hidden";
+      // After a reload the browser returns to the old scroll position. The hero,
+      // and so the place the photo flies to, would then be out of view.
+      window.history.scrollRestoration = "manual";
+      jumpToTop();
 
       const box = boxRef.current;
       const bg = bgRef.current;
       const img = box?.querySelector("img");
-      if (!box || !bg || !img) return;
+      if (prefersReducedMotion() || !box || !bg || !img) return showPage();
+
+      document.body.style.overflow = "hidden";
 
       // Hold the load screen until the image is ready.
       await img.decode().catch(() => {});
@@ -96,28 +109,43 @@ export default function HeroIntro({
       }
 
       const target = wrapRef.current?.querySelector("[data-hero-image]");
-      if (!target) {
-        setPhase("done");
-        setShowOverlay(false);
-        return;
+      if (!target) return showPage();
+
+      // The browser can still have scrolled in the meantime.
+      if (window.scrollY > 0) {
+        jumpToTop();
+        // Give the parallax of the hero photo time to follow.
+        await nextFrame();
+        await nextFrame();
+        if (cancelled) return;
       }
-      const t = target.getBoundingClientRect();
-      const s = box.getBoundingClientRect();
-      const dx = t.left + t.width / 2 - (s.left + s.width / 2);
-      const dy = t.top + t.height / 2 - (s.top + s.height / 2);
-      const scale = t.width / s.width;
+      // Put the photo in its final place and size, and let it fly there from
+      // where it was. It then ends without a transform, so exactly like the photo
+      // in the hero that takes over.
+      const from = box.getBoundingClientRect();
+      const to = target.getBoundingClientRect();
+      box.style.position = "fixed";
+      box.style.transformOrigin = "0 0";
+      const followHero = () => {
+        const { left, top, width } = target.getBoundingClientRect();
+        box.style.left = `${left}px`;
+        box.style.top = `${top}px`;
+        box.style.width = `${width}px`;
+        followFrame = requestAnimationFrame(followHero);
+      };
+      // Every frame, because the hero can still move, such as when the window is
+      // resized during the flight.
+      followHero();
 
       setPhase("moving");
       const move = box.animate(
         [
+          {
+            transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width})`,
+          },
           { transform: "none" },
-          { transform: `translate(${dx}px, ${dy}px) scale(${scale})` },
         ],
-        {
-          duration: 1100,
-          easing: "cubic-bezier(0.76, 0, 0.24, 1)",
-          fill: "forwards",
-        },
+        { duration: 1100, easing: "cubic-bezier(0.76, 0, 0.24, 1)" },
       );
       const fade = bg.animate([{ opacity: 1 }, { opacity: 0 }], {
         duration: 700,
@@ -132,11 +160,11 @@ export default function HeroIntro({
       // Reveal the real image first, keep the overlay on top for two more
       // frames so there is never a gap (or a quality pop) between them.
       setPhase("done");
-      document.body.style.overflow = "";
-      await new Promise<void>((r) =>
-        requestAnimationFrame(() => requestAnimationFrame(() => r())),
-      );
+      unlockScroll();
+      await nextFrame();
+      await nextFrame();
       if (cancelled) return;
+      cancelAnimationFrame(followFrame);
       setShowOverlay(false);
     };
 
@@ -144,13 +172,14 @@ export default function HeroIntro({
     return () => {
       cancelled = true;
       cancelReveal();
-      animations.forEach((a) => a.cancel());
-      document.body.style.overflow = "";
+      cancelAnimationFrame(followFrame);
+      animations.forEach((animation) => animation.cancel());
+      unlockScroll();
     };
   }, [skipIntro]);
 
   return (
-    <div ref={wrapRef} data-intro={phase} className={className}>
+    <div ref={wrapRef} data-intro={phase}>
       <noscript>
         <style>{`.intro-overlay{display:none}[data-intro] .hero-reveal,[data-intro] .hero-fade,[data-intro] .word-reveal-inner{opacity:1!important;transform:none!important}[data-intro] [data-hero-image]{visibility:visible!important}`}</style>
       </noscript>
@@ -167,18 +196,12 @@ export default function HeroIntro({
               className="relative w-[min(56vw,18rem)] overflow-hidden lg:w-80"
             >
               <Image
-                src="/images/hero-desk.webp"
+                {...heroImage}
                 alt=""
-                width={1633}
-                height={963}
-                sizes="(min-width: 1024px) 75vw, 225vw"
-                priority
-                className="aspect-square h-auto md:aspect-3/4 lg:aspect-square w-full object-cover object-[58%_50%] opacity-0"
+                preload
+                className={`${heroImageCrop} opacity-0`}
               />
-              <canvas
-                ref={canvasRef}
-                className="absolute inset-0 size-full"
-              />
+              <canvas ref={canvasRef} className="absolute inset-0 size-full" />
             </div>
           </div>
         </div>

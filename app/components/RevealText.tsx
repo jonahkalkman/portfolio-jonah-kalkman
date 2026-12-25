@@ -1,4 +1,5 @@
-import { Children, Fragment, type CSSProperties, type ReactNode } from "react";
+import { Children, Fragment, type ReactNode } from "react";
+import { revealDelay } from "../lib/revealDelay";
 
 /**
  * Groups children into words. Elements (e.g. a link) count as part of a word,
@@ -27,8 +28,8 @@ function toWords(children: ReactNode): ReactNode[][] {
 
 /**
  * Slides each word up from behind its own mask, one after the other.
- * Triggered by HeroIntro, or by a RevealOnScroll around it (`word-reveal` in
- * globals.css).
+ * Triggered by HeroIntro, or by the RevealOnScroll of RevealWords (`word-reveal`
+ * in globals.css).
  */
 export default function RevealText({
   children,
@@ -47,9 +48,7 @@ export default function RevealText({
       <span className="word-reveal">
         <span
           className="word-reveal-inner"
-          style={
-            { "--reveal-delay": `${delay + i * stagger}ms` } as CSSProperties
-          }
+          style={revealDelay(delay + i * stagger)}
         >
           {word}
         </span>

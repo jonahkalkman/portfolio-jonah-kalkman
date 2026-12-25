@@ -2,22 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon } from "lucide-react";
 import ArrowLink from "./ArrowLink";
-import Button from "./Button";
+import ContactButton from "./ContactButton";
 import ParallaxFrame from "./ParallaxFrame";
 import RevealText from "./RevealText";
-import SectionLabel from "./SectionLabel";
-import { EMAIL, SOCIALS } from "../lib/contact";
+import SocialLinks from "./SocialLinks";
+import Spec from "./Spec";
+import { heroImage, heroImageCrop } from "../lib/heroImage";
+import { revealDelay } from "../lib/revealDelay";
 
-const d = (ms: number) =>
-  ({ "--reveal-delay": `${ms}ms` }) as React.CSSProperties;
-
-const techstack = [
-  "React",
-  "Next.js",
-  "TypeScript",
-  "React Native",
-  "Flutter",
-];
+const techstack = ["React", "Next.js", "TypeScript", "React Native", "Flutter"];
 
 export default function HeroSection() {
   return (
@@ -39,45 +32,28 @@ export default function HeroSection() {
           </p>
         </div>
         <div
-          style={d(500)}
+          style={revealDelay(500)}
           className="hero-reveal flex flex-wrap items-center gap-x-4 gap-y-4 md:gap-x-6"
         >
-          <Button href={`mailto:${EMAIL}`}>Plan een gesprek</Button>
-          <ArrowLink href="/work" className="md:text-lg">Bekijk mijn werk</ArrowLink>
+          <ContactButton />
+          <ArrowLink href="/work" className="md:text-lg">
+            Bekijk mijn werk
+          </ArrowLink>
         </div>
         <dl
-          style={d(650)}
+          style={revealDelay(650)}
           className="hero-reveal flex flex-col gap-x-10 gap-y-4 text-base md:flex-row"
         >
-          <div className="flex shrink-0 flex-col gap-1">
-            <dt className="text-foreground/60">Socials</dt>
-            <dd>
-              <ul className="flex flex-wrap gap-x-3">
-                {SOCIALS.map((social) => (
-                  <li key={social.href}>
-                    <Link
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline decoration-1 underline-offset-4 hover:text-accent"
-                    >
-                      {social.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </dd>
-          </div>
-          <div className="flex flex-col gap-1">
-            <dt className="text-foreground/60">Techstack</dt>
-            <dd>
-              <ul className="flex flex-wrap gap-x-3">
-                {techstack.map((tech) => (
-                  <li key={tech}>{tech}</li>
-                ))}
-              </ul>
-            </dd>
-          </div>
+          <Spec label="Socials" className="shrink-0">
+            <SocialLinks />
+          </Spec>
+          <Spec label="Techstack">
+            <ul className="flex flex-wrap gap-x-3">
+              {techstack.map((tech) => (
+                <li key={tech}>{tech}</li>
+              ))}
+            </ul>
+          </Spec>
         </dl>
       </div>
 
@@ -94,13 +70,10 @@ export default function HeroSection() {
               Darkening is part of the filter, so it gets the same soft edge. */}
           <Image
             data-hero-image
-            className="aspect-square h-auto md:aspect-3/4 w-full object-cover object-[58%_50%] transition-[filter] duration-700 ease-in-out will-change-[filter] group-hover:blur-md group-hover:brightness-90 group-focus-visible:blur-md group-focus-visible:brightness-90 lg:aspect-square"
-            src="/images/hero-desk.webp"
+            {...heroImage}
+            className={`${heroImageCrop} transition-[filter] duration-700 ease-in-out will-change-[filter] group-hover:blur-md group-hover:brightness-90 group-focus-visible:blur-md group-focus-visible:brightness-90`}
             alt="Jonah Kalkman aan het werk achter een computer"
-            width={1633}
-            height={963}
-            sizes="(min-width: 1024px) 75vw, 225vw"
-            priority
+            preload
           />
           <span
             aria-hidden="true"

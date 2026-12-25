@@ -1,7 +1,7 @@
 import Image from "next/image";
 import ParallaxFrame from "./ParallaxFrame";
 import RevealOnScroll from "./RevealOnScroll";
-import RevealText from "./RevealText";
+import RevealWords from "./RevealWords";
 
 const services = [
   {
@@ -25,11 +25,13 @@ export default function ServicesSection() {
   return (
     <section id="services" className="py-16 lg:py-32">
       <div className="grid grid-cols-1 gap-x-4 gap-y-6 lg:grid-cols-12">
-        <RevealOnScroll as="h2" className="type-display text-3xl md:text-7xl lg:col-span-9 xl:text-8xl">
-          <RevealText stagger={50}>
-            Mijn diensten
-          </RevealText>
-        </RevealOnScroll>
+        <RevealWords
+          as="h2"
+          stagger={50}
+          className="type-display text-3xl md:text-7xl lg:col-span-9 xl:text-8xl"
+        >
+          Mijn diensten
+        </RevealWords>
       </div>
       <div className="mt-8 grid grid-cols-1 gap-x-4 gap-y-8 md:mt-10 md:gap-y-10 lg:mt-20 lg:grid-cols-12">
         <ParallaxFrame className="aspect-3/2 w-full lg:col-span-7 lg:self-stretch">
@@ -47,11 +49,13 @@ export default function ServicesSection() {
               key={service.title}
               className="flex flex-col gap-3 border-t border-foreground/15 py-6 md:py-8 first:border-t-0 first:pt-0 last:pb-0"
             >
-              <RevealOnScroll as="h3" className="text-2xl font-medium tracking-[-0.04em] md:text-5xl lg:text-4xl xl:text-5xl">
-                <RevealText stagger={50}>
-                  {service.title}
-                </RevealText>
-              </RevealOnScroll>
+              <RevealWords
+                as="h3"
+                stagger={50}
+                className="text-2xl font-medium tracking-[-0.04em] md:text-5xl lg:text-4xl xl:text-5xl"
+              >
+                {service.title}
+              </RevealWords>
               <RevealOnScroll
                 as="p"
                 fade

@@ -1,10 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import Button from "./Button";
+import ContactButton from "./ContactButton";
 import HeaderBar from "./HeaderBar";
 import HeaderNav from "./HeaderNav";
 import MobileMenu from "./MobileMenu";
-import { EMAIL } from "../lib/contact";
 
 export default function Header() {
   return (
@@ -35,9 +34,7 @@ export default function Header() {
         <HeaderNav />
         {/* The negative margin keeps the button from making the header taller. */}
         <div className="-my-3 flex flex-1 items-center justify-end max-md:hidden">
-          <Button href={`mailto:${EMAIL}`} className="whitespace-nowrap">
-            Plan een gesprek
-          </Button>
+          <ContactButton />
         </div>
         <MobileMenu />
       </div>

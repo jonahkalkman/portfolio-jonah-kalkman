@@ -80,27 +80,32 @@ export default function ClientLogos() {
       >
         Meer dan 50+ projecten met klanten zoals
       </RevealOnScroll>
-      <div className="relative ml-[calc(50%-50vw)] flex w-screen items-center overflow-hidden py-2">
+      <div className="relative ml-[calc(50%-50vw)] flex w-screen items-center overflow-hidden py-2 motion-reduce:overflow-x-auto">
         <div className="client-logos-marquee-track">
-          {marqueeLogos.map((logo, index) => (
-            <Link
-              className="hover:blur-xs transition-all duration-500 group shrink-0 pr-12 md:pr-20 flex justify-center"
-              href={logo.href}
-              key={`${logo.src}-${index}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-hidden={index >= logos.length}
-              tabIndex={index >= logos.length ? -1 : undefined}
-            >
-              <Image
-                className="w-24 md:w-28 h-10 md:h-12 object-contain grayscale opacity-60 group-hover:scale-105 transition-all duration-500"
-                src={logo.src}
-                alt={index >= logos.length ? "" : logo.alt}
-                width={200}
-                height={100}
-              />
-            </Link>
-          ))}
+          {marqueeLogos.map((logo, index) => {
+            // The copies are only there to fill the loop.
+            const isCopy = index >= logos.length;
+
+            return (
+              <Link
+                className="hover:blur-xs transition-all duration-500 group shrink-0 pr-12 md:pr-20 flex justify-center"
+                href={logo.href}
+                key={`${logo.src}-${index}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-hidden={isCopy}
+                tabIndex={isCopy ? -1 : undefined}
+              >
+                <Image
+                  className="w-24 md:w-28 h-10 md:h-12 object-contain grayscale opacity-60 group-hover:scale-105 transition-all duration-500"
+                  src={logo.src}
+                  alt={isCopy ? "" : logo.alt}
+                  width={200}
+                  height={100}
+                />
+              </Link>
+            );
+          })}
         </div>
         <div className="pointer-events-none absolute inset-y-0 left-0 w-12 md:w-24 bg-linear-to-r from-background to-transparent" />
         <div className="pointer-events-none absolute inset-y-0 right-0 w-12 md:w-24 bg-linear-to-l from-background to-transparent" />

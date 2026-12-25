@@ -1,8 +1,8 @@
 "use client";
 
 import RevealOnScroll from "./RevealOnScroll";
-import RevealText from "./RevealText";
-import SectionLabel from "./SectionLabel";
+import RevealWords from "./RevealWords";
+import { useReducedMotion } from "../lib/reducedMotion";
 import { useScrollProgress } from "../lib/useScrollProgress";
 
 const steps = [
@@ -29,8 +29,8 @@ const steps = [
 ];
 
 export default function ScrollStory() {
-  const { ref: sectionRef, progress, reduced } =
-    useScrollProgress<HTMLElement>();
+  const { ref: sectionRef, progress } = useScrollProgress<HTMLElement>();
+  const reduced = useReducedMotion();
 
   // Each step becomes visible in its own slice of the scroll range.
   const visibleCount = reduced
@@ -53,11 +53,13 @@ export default function ScrollStory() {
             : "container sticky top-0 mx-auto grid h-screen content-center gap-x-4 gap-y-8 px-4 py-6 md:px-10 lg:grid-cols-12 lg:gap-y-28 [@media(min-height:750px)]:max-lg:gap-y-12"
         }
       >
-        <RevealOnScroll as="h2" className="type-display text-3xl md:text-7xl lg:col-span-9 xl:text-8xl">
-          <RevealText stagger={50}>
-            Van idee naar live, in vier stappen
-          </RevealText>
-        </RevealOnScroll>
+        <RevealWords
+          as="h2"
+          stagger={50}
+          className="type-display text-3xl md:text-7xl lg:col-span-9 xl:text-8xl"
+        >
+          Van idee naar live, in vier stappen
+        </RevealWords>
         <div
           aria-hidden
           className="h-0.5 self-start overflow-hidden bg-foreground/20 lg:col-span-2 lg:self-center"

@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type CSSProperties } from "react";
-import Button from "./Button";
-import { EMAIL, SOCIALS } from "../lib/contact";
+import ContactButton from "./ContactButton";
+import SocialLinks from "./SocialLinks";
 import { isNavLinkActive, navLinks } from "../lib/navLinks";
 import { useNavLocation } from "../lib/useNavLocation";
 
@@ -30,7 +30,7 @@ export default function MobileMenu() {
   };
 
   const toggleMenu = () => {
-    if (isOpen && !isClosing) {
+    if (expanded) {
       closeMenu();
       return;
     }
@@ -63,6 +63,20 @@ export default function MobileMenu() {
     };
   }, [expanded]);
 
+  // The menu is only styled for phones (`md:hidden`). Close it when the screen
+  // gets wider, such as when turning the phone, so the page can scroll again.
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const wide = window.matchMedia("(min-width: 48rem)");
+    const close = () => {
+      setIsOpen(false);
+      setIsClosing(false);
+    };
+    wide.addEventListener("change", close);
+    return () => wide.removeEventListener("change", close);
+  }, [isOpen]);
+
   return (
     <div className="relative z-120 md:hidden">
       <button
@@ -89,7 +103,10 @@ export default function MobileMenu() {
           onAnimationEnd={handlePanelAnimationEnd}
         >
           {/* Same place as the name in the header underneath. */}
-          <span aria-hidden="true" className="text-xl leading-6 font-medium tracking-tight">
+          <span
+            aria-hidden="true"
+            className="text-xl leading-6 font-medium tracking-tight"
+          >
             Jonah Kalkman
           </span>
 
@@ -150,23 +167,11 @@ export default function MobileMenu() {
             style={step(navLinks.length)}
             className="mobile-menu-fade flex flex-wrap items-center justify-between gap-4"
           >
-            <Button href={`mailto:${EMAIL}`} className="whitespace-nowrap">
-              Plan een gesprek
-            </Button>
-            <ul className="flex gap-4">
-              {SOCIALS.map((social) => (
-                <li key={social.href}>
-                  <Link
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="py-2 active:opacity-60"
-                  >
-                    {social.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <ContactButton />
+            <SocialLinks
+              className="flex gap-4"
+              linkClassName="py-2 active:opacity-60"
+            />
           </div>
         </nav>
       ) : null}

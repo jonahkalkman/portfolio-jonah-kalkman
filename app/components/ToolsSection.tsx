@@ -1,5 +1,5 @@
+import AboutBlock from "./AboutBlock";
 import RevealOnScroll from "./RevealOnScroll";
-import RevealText from "./RevealText";
 
 const tools = [
   { name: "Frontend development", use: "Van design naar code" },
@@ -14,15 +14,15 @@ const tools = [
 
 export default function ToolsSection() {
   return (
-    <section className="border-t border-foreground/15 py-12 md:py-16 lg:py-24">
-      <RevealOnScroll
-        as="h2"
-        className="text-2xl font-medium tracking-[-0.04em] md:text-4xl"
-      >
-        <RevealText stagger={50}>
-          Skills <span className="text-foreground/60">en tools</span>
-        </RevealText>
-      </RevealOnScroll>
+    <AboutBlock
+      // Not a fragment, which would slide in as a single word.
+      title={[
+        "Skills ",
+        <span key="tools" className="text-foreground/60">
+          en tools
+        </span>,
+      ]}
+    >
       <dl className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
         {tools.map((tool, i) => (
           <RevealOnScroll
@@ -36,6 +36,6 @@ export default function ToolsSection() {
           </RevealOnScroll>
         ))}
       </dl>
-    </section>
+    </AboutBlock>
   );
 }

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { oncePerFrame } from "../lib/oncePerFrame";
+import { prefersReducedMotion } from "../lib/reducedMotion";
 
 /**
  * How far the content can move, as a fraction of the height. An image in a frame
@@ -32,12 +34,9 @@ export default function ParallaxFrame({
   useEffect(() => {
     const frame = frameRef.current;
     const content = contentRef.current;
-    if (!frame || !content) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!frame || !content || prefersReducedMotion()) return;
 
-    let raf = 0;
     const update = () => {
-      raf = 0;
       const { top, height } = frame.getBoundingClientRect();
       // From 0 when the frame enters at the bottom (or, for `whole`, when the
       // page is at the top) to 1 when it has left at the top.
@@ -48,32 +47,30 @@ export default function ParallaxFrame({
       const shift = (whole ? clamped : clamped * 2 - 1) * OVERFLOW * height;
       content.style.transform = `translate3d(0, ${shift}px, 0)`;
     };
-    const requestUpdate = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
+    const { request, cancel } = oncePerFrame(update);
 
     // Only follow the scroll while the frame is on or near the screen.
     const observer = new IntersectionObserver(
       (entries) => {
         // Fast scrolling can queue several entries; only the last is current.
         const visible = entries[entries.length - 1].isIntersecting;
-        window.removeEventListener("scroll", requestUpdate);
+        window.removeEventListener("scroll", request);
         if (visible) {
-          window.addEventListener("scroll", requestUpdate, { passive: true });
+          window.addEventListener("scroll", request, { passive: true });
         }
-        requestUpdate();
+        request();
       },
       { rootMargin: "20% 0px" },
     );
 
     update();
     observer.observe(frame);
-    window.addEventListener("resize", requestUpdate);
+    window.addEventListener("resize", request);
     return () => {
       observer.disconnect();
-      window.removeEventListener("scroll", requestUpdate);
-      window.removeEventListener("resize", requestUpdate);
-      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", request);
+      window.removeEventListener("resize", request);
+      cancel();
     };
   }, [whole]);
 

@@ -4,8 +4,8 @@ import {
   PenToolIcon,
   SmartphoneIcon,
 } from "lucide-react";
+import AboutBlock from "./AboutBlock";
 import RevealOnScroll from "./RevealOnScroll";
-import RevealText from "./RevealText";
 
 const skills = [
   {
@@ -36,13 +36,7 @@ const skills = [
 
 export default function SkillsSection() {
   return (
-    <section className="border-t border-foreground/15 py-12 md:py-16 lg:py-24">
-      <RevealOnScroll
-        as="h2"
-        className="text-2xl font-medium tracking-[-0.04em] md:text-4xl"
-      >
-        <RevealText stagger={50}>Wat ik meebreng</RevealText>
-      </RevealOnScroll>
+    <AboutBlock title="Wat ik meebreng">
       <dl className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-6">
         {skills.map(({ title, icon: Icon, description }, i) => (
           <RevealOnScroll
@@ -61,6 +55,6 @@ export default function SkillsSection() {
           </RevealOnScroll>
         ))}
       </dl>
-    </section>
+    </AboutBlock>
   );
 }

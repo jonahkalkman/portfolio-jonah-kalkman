@@ -1,8 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
-import ProjectTransition, {
-  projectTransitionTypes,
-} from "./ProjectTransition";
+import ProjectImage, { projectTransitionTypes } from "./ProjectImage";
 import RevealOnScroll from "./RevealOnScroll";
 import type { Project } from "../lib/projects";
 
@@ -28,20 +25,12 @@ export default function ProjectCard({
         className="group flex flex-col gap-4"
       >
         <RevealOnScroll fade delay={delay}>
-          <ProjectTransition slug={project.slug}>
-            <div className="relative aspect-16/10 overflow-hidden">
-              <Image
-                className="object-cover transition-transform duration-700 group-hover:scale-103"
-                style={{ objectPosition: project.image.position }}
-                src={project.image.src}
-                alt={project.image.alt}
-                fill
-                sizes="100vw"
-                decoding="sync"
-                loading={eager ? "eager" : "lazy"}
-              />
-            </div>
-          </ProjectTransition>
+          <ProjectImage
+            project={project}
+            className="aspect-16/10 overflow-hidden"
+            imageClassName="transition-transform duration-700 group-hover:scale-103"
+            eager={eager}
+          />
         </RevealOnScroll>
         <RevealOnScroll
           fade

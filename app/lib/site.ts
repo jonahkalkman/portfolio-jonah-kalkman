@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SOCIALS } from "./contact";
+import type { Project } from "./projects";
 
 export const SITE_URL = "https://jonahkalkman.nl";
 export const SITE_NAME = "Jonah Kalkman";
@@ -50,3 +51,35 @@ export const personJsonLd = {
   ],
   sameAs: SOCIALS.map(({ href }) => href),
 };
+
+/** Describes a project and where its page sits in the site. */
+export function projectJsonLd(project: Project) {
+  const url = `${SITE_URL}/work/${project.slug}`;
+  const breadcrumbs = [
+    { name: "Home", item: SITE_URL },
+    { name: "Projecten", item: `${SITE_URL}/work` },
+    { name: project.title, item: url },
+  ];
+
+  return [
+    {
+      "@type": "CreativeWork",
+      "@id": `${url}#project`,
+      url,
+      name: project.title,
+      description: project.about,
+      image: `${SITE_URL}${project.image.src}`,
+      inLanguage: "nl",
+      creator: { "@id": PERSON_ID },
+      ...(project.website && { sameAs: project.website }),
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: breadcrumbs.map((crumb, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        ...crumb,
+      })),
+    },
+  ];
+}
