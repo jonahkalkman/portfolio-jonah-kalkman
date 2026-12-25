@@ -5,8 +5,6 @@ type Variant = "primary" | "secondary";
 
 type ButtonOwnProps = {
   variant?: Variant;
-  /** Swap the colours for use on dark backgrounds. */
-  inverse?: boolean;
 };
 
 type ButtonAsLinkProps = ButtonOwnProps & ComponentProps<typeof Link>;
@@ -24,13 +22,6 @@ const variantStyles: Record<Variant, string> = {
     "bg-black text-white hover:bg-transparent hover:text-black border-black",
   secondary:
     "bg-transparent text-black hover:bg-black hover:text-white border-foreground",
-};
-
-const inverseVariantStyles: Record<Variant, string> = {
-  primary:
-    "bg-white text-black hover:bg-transparent hover:text-white border-white",
-  secondary:
-    "bg-transparent text-white hover:bg-white hover:text-black border-white",
 };
 
 /** Shows the label twice: the first rolls out and the copy rolls in on hover. */
@@ -54,14 +45,12 @@ function RollingText({ children }: { children: ReactNode }) {
 
 export default function Button({
   variant = "primary",
-  inverse = false,
   className,
   ...props
 }: ButtonProps) {
-  const colours = inverse
-    ? inverseVariantStyles[variant]
-    : variantStyles[variant];
-  const classes = [baseStyles, colours, className].filter(Boolean).join(" ");
+  const classes = [baseStyles, variantStyles[variant], className]
+    .filter(Boolean)
+    .join(" ");
 
   if (props.href !== undefined) {
     return (

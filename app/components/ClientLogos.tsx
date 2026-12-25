@@ -72,15 +72,15 @@ const marqueeLogos = [...logos, ...logos, ...logos, ...logos];
 
 export default function ClientLogos() {
   return (
-    <section className="flex flex-col gap-8 pb-16 md:pb-24 lg:gap-10 lg:pb-36">
+    <section className="mb-16 ml-[calc(50%-50vw)] flex w-screen flex-col gap-6 bg-surface py-10 md:mb-24 md:gap-8 md:py-14 lg:mb-36">
       <RevealOnScroll
         as="p"
         fade
-        className="text-center text-base font-normal text-balance"
+        className="px-4 text-center text-base font-normal text-balance"
       >
         Meer dan 50+ projecten met klanten zoals
       </RevealOnScroll>
-      <div className="relative ml-[calc(50%-50vw)] flex w-screen items-center overflow-hidden py-2 motion-reduce:overflow-x-auto">
+      <div className="relative flex items-center overflow-hidden py-2 motion-reduce:overflow-x-auto">
         <div className="client-logos-marquee-track">
           {marqueeLogos.map((logo, index) => {
             // The copies are only there to fill the loop.
@@ -107,8 +107,8 @@ export default function ClientLogos() {
             );
           })}
         </div>
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-12 md:w-24 bg-linear-to-r from-background to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-12 md:w-24 bg-linear-to-l from-background to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-12 md:w-24 bg-linear-to-r from-surface to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-12 md:w-24 bg-linear-to-l from-surface to-transparent" />
       </div>
     </section>
   );

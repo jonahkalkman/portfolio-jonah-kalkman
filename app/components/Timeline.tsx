@@ -11,7 +11,7 @@ export type TimelineItem = {
   description?: string;
 };
 
-/** A titled list of jobs or studies, newest first. */
+/** A titled list of jobs, newest first. */
 export default function Timeline({
   id,
   title,

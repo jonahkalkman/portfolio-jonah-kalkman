@@ -5,12 +5,8 @@ import ArrowLink from "./ArrowLink";
 import ContactButton from "./ContactButton";
 import ParallaxFrame from "./ParallaxFrame";
 import RevealText from "./RevealText";
-import SocialLinks from "./SocialLinks";
-import Spec from "./Spec";
 import { heroImage, heroImageCrop } from "../lib/heroImage";
 import { revealDelay } from "../lib/revealDelay";
-
-const techstack = ["React", "Next.js", "TypeScript", "React Native", "Flutter"];
 
 export default function HeroSection() {
   return (
@@ -40,21 +36,6 @@ export default function HeroSection() {
             Bekijk mijn werk
           </ArrowLink>
         </div>
-        <dl
-          style={revealDelay(650)}
-          className="hero-reveal flex flex-col gap-x-10 gap-y-4 text-base md:flex-row"
-        >
-          <Spec label="Socials" className="shrink-0">
-            <SocialLinks />
-          </Spec>
-          <Spec label="Techstack">
-            <ul className="flex flex-wrap gap-x-3">
-              {techstack.map((tech) => (
-                <li key={tech}>{tech}</li>
-              ))}
-            </ul>
-          </Spec>
-        </dl>
       </div>
 
       <ParallaxFrame

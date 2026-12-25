@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import AboutSection from "../components/AboutSection";
-import EducationSection from "../components/EducationSection";
 import JsonLd from "../components/JsonLd";
 import PageShell from "../components/PageShell";
 import ResumeTimeline from "../components/ResumeTimeline";
@@ -12,7 +11,7 @@ import { PERSON_ID, SITE_URL, personJsonLd } from "../lib/site";
 export const metadata: Metadata = {
   title: "Over mij",
   description:
-    "Ik ben Jonah Kalkman, senior developer bij TodayTomorrow en freelance developer in Rotterdam. Lees over mijn werkervaring, opleiding en skills.",
+    "Ik ben Jonah Kalkman, senior developer bij TodayTomorrow en freelance developer in Rotterdam. Lees over mijn werkervaring en skills.",
 };
 
 export default function AboutPage() {
@@ -31,7 +30,6 @@ export default function AboutPage() {
       />
       <AboutSection />
       <ResumeTimeline />
-      <EducationSection />
       <ToolsSection />
       <SkillsSection />
       <WorkTogetherSection />

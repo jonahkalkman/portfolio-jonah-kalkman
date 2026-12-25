@@ -5,7 +5,7 @@ import RevealWords from "./RevealWords";
 
 export default function WorkTogetherSection() {
   return (
-    <section className="mt-4 ml-[calc(50%-50vw)] w-screen bg-accent text-white md:mt-16 lg:mt-24">
+    <section className="mt-4 ml-[calc(50%-50vw)] w-screen bg-surface md:mt-16 lg:mt-24">
       <div className="container mx-auto grid grid-cols-1 items-start gap-x-4 gap-y-8 px-4 py-12 md:px-10 md:py-16 lg:grid-cols-12 lg:py-20">
         {/* The top margin lines the photo up with the top of the letters. */}
         <Image
@@ -34,7 +34,7 @@ export default function WorkTogetherSection() {
             op.
           </RevealWords>
           <RevealOnScroll fade delay={500}>
-            <ContactButton inverse />
+            <ContactButton />
           </RevealOnScroll>
         </div>
       </div>
