@@ -4,10 +4,7 @@ import { getDictionary } from "../../i18n/dictionaries";
 
 export default function Footer({ locale }: { locale: Locale }) {
   return (
-    <footer
-      className="container mx-auto flex items-center justify-between px-4 py-5 text-base md:px-10"
-      style={{ viewTransitionName: "site-footer" }}
-    >
+    <footer className="container mx-auto flex items-center justify-between px-4 py-5 text-base md:px-10">
       <p>
         &copy; {new Date().getFullYear()} {getDictionary(locale).site.name}
       </p>

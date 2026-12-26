@@ -11,8 +11,7 @@
   /* easeInOutCubic: for things that move across the screen. */
   --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
   color-scheme: light;
-  --page-transition-exit: 200ms;
-  --page-transition-enter: 300ms;
+  --page-wipe-duration: 800ms;
 }
 
 @theme inline {
@@ -78,34 +77,58 @@ html {
   }
 }
 
-::view-transition-old(.page-fade) {
-  animation: var(--page-transition-exit) ease-out both page-fade-out;
+/* Opening another page: it wipes up over the old one, which moves along a
+   little and darkens. */
+::view-transition-group(.page-wipe-out) {
+  background: var(--foreground);
 }
 
-::view-transition-new(.page-fade) {
-  animation: var(--page-transition-enter) var(--ease-quint) var(--page-transition-exit)
-    both page-fade-in;
+::view-transition-old(.page-wipe-out) {
+  background: var(--background);
+  animation: page-wipe-out var(--page-wipe-duration) var(--ease-in-out-cubic)
+    both;
 }
 
-::view-transition-group(site-header),
-::view-transition-group(site-footer) {
+::view-transition-new(.page-wipe-in) {
+  background: var(--background);
+  animation: page-wipe-in var(--page-wipe-duration) var(--ease-in-out-cubic)
+    both;
+}
+
+@keyframes page-wipe-out {
+  to {
+    opacity: 0.6;
+    transform: translateY(-12vh);
+  }
+}
+
+/* PageTransition sets how far the new page is scrolled. */
+@keyframes page-wipe-in {
+  from {
+    clip-path: inset(calc(var(--page-wipe-scroll, 0px) + 100vh) 0 0);
+  }
+  to {
+    clip-path: inset(var(--page-wipe-scroll, 0px) 0 0);
+  }
+}
+
+::view-transition-group(site-header) {
   animation: none;
   z-index: 100;
 }
 
-::view-transition-old(site-header),
-::view-transition-old(site-footer) {
+::view-transition-old(site-header) {
   display: none;
 }
 
-::view-transition-new(site-header),
-::view-transition-new(site-footer) {
+::view-transition-new(site-header) {
   animation: none;
 }
 
-/* Project image moving between pages. */
+/* Project image moving between pages, above the wipe. */
 ::view-transition-group(.project-image) {
-  animation-duration: 600ms;
+  z-index: 10;
+  animation-duration: var(--page-wipe-duration);
   animation-timing-function: var(--ease-in-out-cubic);
 }
 
@@ -134,28 +157,6 @@ html {
 @keyframes project-image-in {
   from {
     opacity: 0;
-  }
-}
-
-@keyframes page-fade-out {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-}
-
-@keyframes page-fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -292,14 +293,15 @@ html {
   }
 }
 
-/* Opening another page: the menu wipes away to show it. */
+/* Opening another page: the menu wipes away in step with the page itself. */
 ::view-transition-group(mobile-menu) {
   animation: none;
   z-index: 200;
 }
 
 ::view-transition-old(mobile-menu) {
-  animation: mobile-menu-wipe-out 0.6s var(--ease-in-out-cubic) both;
+  animation: mobile-menu-wipe-out var(--page-wipe-duration)
+    var(--ease-in-out-cubic) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

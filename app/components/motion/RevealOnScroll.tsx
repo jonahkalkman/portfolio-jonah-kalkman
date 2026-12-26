@@ -4,6 +4,9 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { revealDelay } from "../../lib/revealDelay";
 import { useIsNavigation } from "../../lib/useIsNavigation";
 
+/** Halfway the page wipe: lets the reveals play as the new page comes in view. */
+const WIPE_DELAY = 400;
+
 /**
  * Reveals its content once, when it scrolls into view, by fading it in and up
  * with `fade`. Without it, only plays the RevealText inside; use RevealWords for
@@ -34,6 +37,7 @@ export default function RevealOnScroll({
     HTMLDivElement & HTMLHeadingElement & HTMLParagraphElement
   >(null);
   const isNavigation = useIsNavigation();
+  const [startDelay] = useState(isNavigation ? WIPE_DELAY : 0);
   const [shown, setShown] = useState(freshLoadOnly && isNavigation);
 
   useEffect(() => {
@@ -52,9 +56,12 @@ export default function RevealOnScroll({
       // could never get there.
       { rootMargin: "0px 0px -80px 0px" },
     );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+    const timer = setTimeout(() => observer.observe(el), startDelay);
+    return () => {
+      clearTimeout(timer);
+      observer.disconnect();
+    };
+  }, [startDelay]);
 
   return (
     <Tag

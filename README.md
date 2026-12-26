@@ -70,7 +70,7 @@ The project page, sitemap and structured data follow from that.
 
 - **Load screen** (`HeroIntro.tsx`): the hero photo builds up from coarse blocks with WebGL and then flies into place. It plays when the homepage is opened or reloaded, not when navigating to it.
 - **Text** (`RevealWords.tsx`, `RevealOnScroll.tsx`): titles slide in word by word and smaller text fades in, once it scrolls into view.
-- **Page transitions** (`ProjectImage.tsx`): a project's image moves to its place on the next page, with React's `ViewTransition`. This uses the experimental `viewTransition` option in `next.config.ts`.
+- **Page transitions** (`PageTransition.tsx`, `ProjectImage.tsx`): the new page wipes up over the old one, and a project's image moves to its place on the next page, with React's `ViewTransition`. This uses the experimental `viewTransition` option in `next.config.ts`.
 
 Visitors who prefer reduced motion get the site without these animations. Keep that working when adding new ones.
 
