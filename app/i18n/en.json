@@ -1,0 +1,278 @@
+{
+  "site": {
+    "name": "Jonah Kalkman",
+    "title": "Jonah Kalkman | Freelance creative developer in Rotterdam",
+    "description": "Freelance creative developer in Rotterdam. I build fast websites and apps for brands and agencies with React, Next.js and React Native, from idea to launch.",
+    "shareImageAlt": "Jonah Kalkman, freelance creative developer in Rotterdam",
+    "jobTitle": "Freelance creative developer",
+    "knowsAbout": [
+      "Web development",
+      "Mobile apps",
+      "Web design",
+      "React",
+      "Next.js",
+      "TypeScript",
+      "React Native",
+      "Flutter"
+    ]
+  },
+  "menu": {
+    "links": {
+      "services": "Services",
+      "work": "Work",
+      "about": "About me"
+    },
+    "contact": "Schedule a call",
+    "open": "Open menu",
+    "close": "Close menu",
+    "language": "Language",
+    "languages": {
+      "nl": "Dutch",
+      "en": "English"
+    }
+  },
+  "hero": {
+    "title": "Creative developer who makes design work",
+    "description": "I build fast websites and apps for brands and agencies, from the first idea to launch. With an eye for design, smooth interactions and code that lasts.",
+    "work": "View my work",
+    "about": "More about me",
+    "imageAlt": "Jonah Kalkman working at a computer"
+  },
+  "clients": {
+    "title": "More than 50 projects with clients such as"
+  },
+  "statement": {
+    "label": "About me",
+    "title": "As a freelance developer, I help brands bring their vision to life with innovative solutions that unite design and functionality.",
+    "employer": "I’m a senior developer and work as a creative frontend developer at {company}, a creative digital agency in Rotterdam.",
+    "company": "TodayTomorrow",
+    "stack": "I currently work with React (Next.js) and TypeScript for web applications, and React Native for native iOS and Android apps. I regularly experiment with new frontend frameworks to keep up with the latest technology.",
+    "link": "More about me"
+  },
+  "process": {
+    "label": "How I work",
+    "title": "From idea to live, in four steps",
+    "steps": [
+      {
+        "title": "Getting to know you",
+        "description": "We discuss your goals, your audience and what the project should achieve."
+      },
+      {
+        "title": "Designing",
+        "description": "From wireframe to a finished design, worked out together in quick feedback rounds."
+      },
+      {
+        "title": "Building",
+        "description": "I build the design pixel-perfect with Next.js or React Native."
+      },
+      {
+        "title": "Launching and improving",
+        "description": "After the launch I keep measuring, improving and expanding where needed."
+      }
+    ]
+  },
+  "services": {
+    "title": "My services",
+    "imageAlt": "Jonah Kalkman working at a monitor in the office",
+    "items": [
+      {
+        "title": "Web development",
+        "description": "Fast, accessible websites and web apps built with React, Next.js and TypeScript. From marketing sites to custom platforms."
+      },
+      {
+        "title": "Mobile apps",
+        "description": "Native iOS and Android apps with React Native, from a single codebase and without compromising on performance or finish."
+      },
+      {
+        "title": "Web design",
+        "description": "Brand identity and design translated into responsive, pixel-perfect interfaces that feel as good as they look."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Let’s build something together",
+    "description": "I’m always looking for new opportunities to work with brands and clients. Do you have a project in mind? Feel free to get in touch.",
+    "imageAlt": "Jonah Kalkman"
+  },
+  "about": {
+    "meta": {
+      "title": "About me",
+      "description": "I’m Jonah Kalkman, senior developer at TodayTomorrow and freelance developer in Rotterdam. Read about my work experience and skills."
+    },
+    "title": "I help brands turn ideas into polished websites and applications",
+    "paragraphs": [
+      "By day I build web and mobile apps as a Creative Frontend Developer at TodayTomorrow. Alongside that, I take on freelance projects through JK AGENCY.",
+      "I care about the details: smooth interactions, a well-considered layout and code that lasts. From a marketing site for a local bar to a complete platform for a growing brand: everything has to be right, from the first pixel to the last line of code."
+    ],
+    "socials": "Socials",
+    "locationLabel": "Based in",
+    "location": "Rotterdam",
+    "imageAlt": "Jonah Kalkman"
+  },
+  "resume": {
+    "title": "Where I’ve worked",
+    "jobs": {
+      "todaytomorrow": {
+        "period": "Aug 2024 – present",
+        "title": "Senior Developer",
+        "organization": "TodayTomorrow",
+        "location": "Rotterdam",
+        "description": "Building digital products for healthier living at a creative digital agency, with React (Next.js) and TypeScript."
+      },
+      "jk-agency": {
+        "period": "Mar 2019 – present",
+        "title": "Freelance Developer",
+        "organization": "JK AGENCY",
+        "location": "Rotterdam",
+        "description": "Helping brands turn ideas into polished websites and apps, from marketing sites to complete platforms."
+      },
+      "b-made": {
+        "period": "Mar 2021 – Jul 2024",
+        "title": "Frontend Developer",
+        "organization": "B.made",
+        "location": "Rotterdam",
+        "description": "Worked on many projects with Vue, React and React Native, including the Feyenoord app."
+      },
+      "keylane": {
+        "period": "Aug 2019 – Jun 2020",
+        "title": "Junior Developer and graduate intern",
+        "organization": "Keylane",
+        "location": "Randstad",
+        "description": "Built new components and pages for the Allianz pension portal alongside my studies, with Vue and TypeScript. Then completed my graduation project here."
+      },
+      "dept": {
+        "period": "May 2018 – Sep 2019",
+        "title": "Working student and intern",
+        "organization": "Dept",
+        "location": "Rotterdam",
+        "description": "Worked as part of the development team, picked up React quickly and refactored the application flow for Timing."
+      }
+    }
+  },
+  "tools": {
+    "title": "Skills",
+    "titleMuted": "and tools",
+    "items": [
+      { "name": "Frontend development", "use": "From design to code" },
+      { "name": "React", "use": "Web applications" },
+      { "name": "Next.js", "use": "Websites and platforms" },
+      { "name": "TypeScript", "use": "Reliable code" },
+      { "name": "React Native", "use": "iOS and Android apps" },
+      { "name": "Flutter", "use": "iOS and Android apps" },
+      { "name": "Vue", "use": "Web applications" },
+      { "name": "Node.js", "use": "Backend and APIs" }
+    ]
+  },
+  "skills": {
+    "title": "What I bring",
+    "items": {
+      "frontend": {
+        "title": "Frontend",
+        "description": "React, Next.js and TypeScript for modern, accessible web applications."
+      },
+      "mobile": {
+        "title": "Mobile",
+        "description": "React Native for native iOS and Android apps from a single codebase."
+      },
+      "design": {
+        "title": "Design & UI",
+        "description": "Pixel-perfect interfaces that translate a brand identity into responsive experiences."
+      },
+      "collaboration": {
+        "title": "Collaboration",
+        "description": "Building products together with agencies and brands, from concept to launch."
+      }
+    }
+  },
+  "usps": [
+    {
+      "title": "Fast and accessible",
+      "description": "High-performance interfaces that score well on speed and work for everyone."
+    },
+    {
+      "title": "Design and code in one hand",
+      "description": "I think along about the design and build it myself, so nothing gets lost between the two."
+    },
+    {
+      "title": "Web and native apps",
+      "description": "From Next.js websites to React Native apps, with one trusted tech stack."
+    },
+    {
+      "title": "Direct contact",
+      "description": "Short lines and clear communication with the person who builds it."
+    }
+  ],
+  "work": {
+    "meta": {
+      "title": "Work: websites and apps",
+      "description": "A selection of my work as a freelance developer: websites and interfaces for Café De Wilde Mossel, Bar Alaska, Nom Nom Nom and others."
+    },
+    "title": "A selection of my work",
+    "description": "Take a look at the websites, webshops and apps I’ve made for clients and brands.",
+    "all": "All projects"
+  },
+  "project": {
+    "metaDescription": "{description} {role} by Jonah Kalkman.",
+    "metaDescriptionWithStack": "{description} {role} by Jonah Kalkman with {stack}.",
+    "home": "Home",
+    "stack": "Stack",
+    "role": "Role",
+    "design": "Design",
+    "about": "About the project",
+    "website": "Visit website",
+    "others": "Other projects"
+  },
+  "projects": {
+    "cafe-de-wilde-mossel": {
+      "title": "Café De Wilde Mossel",
+      "role": "Development",
+      "description": "A website and content management system for a bistro bar in Rotterdam.",
+      "about": "The website captures the atmosphere of the bistro bar with a collage of photos. The team updates the content themselves through the content management system.",
+      "imageAlt": "Website of Café De Wilde Mossel"
+    },
+    "nom-nom-nom": {
+      "title": "Nom Nom Nom",
+      "role": "Development",
+      "description": "A striking user interface for NomNomNom’s vending machines.",
+      "about": "On the vending machine’s touchscreen you choose a meal, review your order and pay. Large photos and bright colors show the way.",
+      "imageAlt": "Nom Nom Nom vending machine with a menu on the touchscreen",
+      "detailImageAlt": "Start screen and order overview of the Nom Nom Nom interface"
+    },
+    "marseille-catering": {
+      "title": "Marseille Catering",
+      "role": "Development and web design",
+      "description": "One-page website for Marseille Catering. Catering by Café Marseille in Rotterdam.",
+      "about": "Everything is on a single page: the services, the menu, the locations and the quote request. The colorful collage gives the catering a face of its own.",
+      "imageAlt": "Website of Marseille Catering",
+      "detailImageAlt": "Collage with a ship and lobster claws on the Marseille Catering website"
+    },
+    "bar-alaska": {
+      "title": "Bar Alaska",
+      "role": "Development and web design",
+      "description": "A creative website for a neighborhood bar and eatery on the Rotte river in Crooswijk.",
+      "about": "Slanted shapes, black-and-white photos and bright labels give the website the character of the bar. Visitors find the menu, the catering and the story behind Bar Alaska.",
+      "imageAlt": "Website of Bar Alaska on mobile",
+      "detailImageAlt": "Website of Bar Alaska on desktop"
+    },
+    "eurobrouwers": {
+      "title": "Eurobrouwers",
+      "role": "Development and web design",
+      "description": "Brewery and restaurant in the Glasfabriek in Schiedam.",
+      "about": "The website brings the brewery and the restaurant together in one place, with large photos and the red letters you also see on the wall in the Glasfabriek.",
+      "imageAlt": "Website of Eurobrouwers"
+    },
+    "green-label-logistics": {
+      "title": "Green Label Logistics",
+      "role": "Development and web design",
+      "description": "Logistics services for transport and storage.",
+      "about": "The website explains what Green Label Logistics does and shows the CO2 savings right away, directly below the opening photo.",
+      "imageAlt": "Website of Green Label Logistics"
+    }
+  },
+  "notFound": {
+    "metaTitle": "Page not found",
+    "title": "This page doesn’t exist",
+    "description": "The link may be outdated, or there may be a typo in the address.",
+    "home": "Go to the homepage"
+  }
+}

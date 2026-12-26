@@ -9,9 +9,12 @@ import {
   type CSSProperties,
 } from "react";
 import ContactButton from "./ContactButton";
+import LanguageSwitcher from "./LanguageSwitcher";
 import SocialLinks from "./SocialLinks";
 import { isNavLinkActive, navLinks } from "../lib/navLinks";
 import { useNavLocation } from "../lib/useNavLocation";
+import { localePath, type Locale } from "../i18n/config";
+import type { Dictionary } from "../i18n/dictionaries";
 
 /** `closing` keeps the panel in place until its closing animation is done. */
 type MenuState = "closed" | "open" | "closing";
@@ -19,16 +22,24 @@ type MenuState = "closed" | "open" | "closing";
 /** Position in the opening sequence, used for the delay in globals.css. */
 const step = (i: number) => ({ "--menu-step": i }) as CSSProperties;
 
-export default function MobileMenu() {
-  const { pathname, hash } = useNavLocation();
+export default function MobileMenu({
+  locale,
+  name,
+  t,
+}: {
+  locale: Locale;
+  name: string;
+  t: Dictionary["menu"];
+}) {
+  const { path, hash } = useNavLocation();
   const [state, setState] = useState<MenuState>("closed");
   const expanded = state === "open";
   const mounted = state !== "closed";
 
   /** The router skips the scroll when the address already has this hash. */
-  const closeMenuAndScroll = (href: string) => {
+  const closeMenuAndScroll = (linkPath: string) => {
     setState("closing");
-    const target = document.getElementById(href.split("#")[1] ?? "");
+    const target = document.getElementById(linkPath.split("#")[1] ?? "");
     if (target && window.location.hash === `#${target.id}`) {
       requestAnimationFrame(() => target.scrollIntoView());
     }
@@ -75,7 +86,7 @@ export default function MobileMenu() {
         type="button"
         aria-expanded={expanded}
         aria-controls="mobile-menu-panel"
-        aria-label={expanded ? "Menu sluiten" : "Menu openen"}
+        aria-label={expanded ? t.close : t.open}
         className="mobile-menu-toggle relative z-210 block text-foreground transition-opacity duration-300 hover:opacity-50"
         onClick={() => setState(expanded ? "closing" : "open")}
       >
@@ -97,29 +108,29 @@ export default function MobileMenu() {
             aria-hidden="true"
             className="text-xl leading-6 font-medium tracking-tight"
           >
-            Jonah Kalkman
+            {name}
           </span>
 
           <ul className="flex flex-col">
             {navLinks.map((link, i) => {
-              const active = isNavLinkActive(link.href, pathname, hash);
-              const samePage = link.href.split("#")[0] === pathname;
+              const active = isNavLinkActive(link.path, path, hash);
+              const samePage = link.path.split("#")[0] === path;
 
               return (
-                <li key={link.href} className="relative">
+                <li key={link.key} className="relative">
                   <span
                     aria-hidden="true"
                     style={step(i)}
                     className="mobile-menu-line-in absolute inset-x-0 top-0 h-px bg-foreground/15"
                   />
                   <Link
-                    href={link.href}
+                    href={localePath(locale, link.path)}
                     className="flex items-center justify-between gap-4 py-4 transition-opacity duration-300 active:opacity-60"
                     aria-current={active ? "page" : undefined}
                     // To another page, the menu stays until that page is there
                     // and then wipes away as part of the page transition.
                     onClick={
-                      samePage ? () => closeMenuAndScroll(link.href) : undefined
+                      samePage ? () => closeMenuAndScroll(link.path) : undefined
                     }
                   >
                     <span className="-my-1 overflow-hidden py-1">
@@ -127,7 +138,7 @@ export default function MobileMenu() {
                         style={step(i)}
                         className="mobile-menu-label type-display flex items-center gap-3 text-4xl"
                       >
-                        {link.label}
+                        {t.links[link.key]}
                         {active && (
                           <span className="size-2 rounded-full bg-accent" />
                         )}
@@ -157,7 +168,8 @@ export default function MobileMenu() {
             style={step(navLinks.length)}
             className="mobile-menu-fade flex flex-wrap items-center justify-between gap-4"
           >
-            <ContactButton />
+            <LanguageSwitcher t={t} className="w-full text-lg" />
+            <ContactButton label={t.contact} />
             <SocialLinks
               className="flex gap-4"
               linkClassName="py-2 active:opacity-60"

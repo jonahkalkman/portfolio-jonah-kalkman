@@ -1,6 +1,6 @@
 # jonahkalkman.nl
 
-Portfolio of Jonah Kalkman, freelance creative developer in Rotterdam. The code is in English, the site itself in Dutch.
+Portfolio of Jonah Kalkman, freelance creative developer in Rotterdam. The site is in Dutch and English.
 
 **Live:** [jonahkalkman.nl](https://jonahkalkman.nl)
 
@@ -28,11 +28,12 @@ The site then runs on [localhost:3000](http://localhost:3000).
 
 | Path | What's in it |
 | --- | --- |
-| `app/page.tsx` | Homepage |
-| `app/about` | "Over mij" |
-| `app/work` | Projects overview, and a page per project in `[slug]` |
+| `app/[lang]/page.tsx` | Homepage |
+| `app/[lang]/about` | "Over mij" |
+| `app/[lang]/work` | Projects overview, and a page per project in `[slug]` |
+| `app/i18n` | All texts in Dutch and English, and the language settings |
 | `app/components` | Sections and shared components |
-| `app/lib` | Content, settings, hooks and animation helpers |
+| `app/lib` | Project data, settings, hooks and animation helpers |
 | `app/globals.css` | Colors, type styles, animations and page transitions |
 | `public/images` | Photos, logos and project images |
 
@@ -40,22 +41,25 @@ The site then runs on [localhost:3000](http://localhost:3000).
 
 | What | Where |
 | --- | --- |
-| Projects | `app/lib/projects.ts` |
+| All texts, including page titles | `app/i18n/nl.json` and `app/i18n/en.json` |
+| Images, stack and website of projects | `app/lib/projects.ts` |
 | Email address and social links | `app/lib/contact.ts` |
 | Menu | `app/lib/navLinks.ts` |
 | Hero photo and its crop | `app/lib/heroImage.ts` |
 | Client logos | `app/components/ClientLogos.tsx` |
-| Work experience | `app/components/ResumeTimeline.tsx` |
+| Company logos and their order | `app/components/ResumeTimeline.tsx` |
 | Site address and structured data | `app/lib/site.ts` |
-| Default page title and description | `app/layout.tsx` |
 
-Other texts are in the component of their section.
+### Languages
+
+Dutch has no language in its addresses (`/work`), English starts with `/en` (`/en/work`). Both JSON files have the same structure, and the build fails when a text is missing in English. Keep placeholders like `{company}` in place.
 
 ### Adding a project
 
 1. Put the images in `public/images`.
-2. Add a link preview of 1200 × 630 pixels as `public/images/share/<slug>.jpg`.
-3. Add the project to `app/lib/projects.ts`. The order there is the order on the site, and `highlighted: true` also shows it on the homepage.
+2. Add link previews of 1200 × 630 pixels: `public/images/share/<slug>.jpg` in Dutch and `public/images/share/en/<slug>.jpg` in English.
+3. Add the texts to `projects` in both language files, with the slug as name.
+4. Add the project to `app/lib/projects.ts`. The order there is the order on the site, and `highlighted: true` also shows it on the homepage.
 
 The project page, sitemap and structured data follow from that.
 

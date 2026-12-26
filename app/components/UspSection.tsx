@@ -1,30 +1,12 @@
-const usps = [
-  {
-    title: "Snel en toegankelijk",
-    description:
-      "Performante interfaces die goed scoren op snelheid en voor iedereen bruikbaar zijn.",
-  },
-  {
-    title: "Design en code in één hand",
-    description:
-      "Ik denk mee over ontwerp én bouw het zelf, zonder overdrachtsverlies tussen die twee.",
-  },
-  {
-    title: "Web en native apps",
-    description:
-      "Van Next.js-websites tot React Native-apps, vanuit één vertrouwde techstack.",
-  },
-  {
-    title: "Direct contact",
-    description:
-      "Korte lijnen en duidelijke communicatie met de persoon die het bouwt.",
-  },
-];
+import type { Locale } from "../i18n/config";
+import { getDictionary } from "../i18n/dictionaries";
 
-export default function UspSection() {
+export default function UspSection({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale).usps;
+
   return (
     <dl className="grid grid-cols-1 gap-x-4 gap-y-8 pb-16 sm:grid-cols-2 lg:grid-cols-4 lg:pb-32">
-      {usps.map((usp) => (
+      {t.map((usp) => (
         <div
           key={usp.title}
           className="flex flex-col gap-2 border-t border-foreground/15 pt-4"

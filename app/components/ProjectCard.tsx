@@ -1,16 +1,19 @@
 import Link from "next/link";
 import ProjectImage, { projectTransitionTypes } from "./ProjectImage";
 import RevealOnScroll from "./RevealOnScroll";
+import { localePath, type Locale } from "../i18n/config";
 import type { Project } from "../lib/projects";
 
 /** Image, title and description of a project, linking to its own page. */
 export default function ProjectCard({
   project,
+  locale,
   as: Heading = "h2",
   eager = false,
   delay = 0,
 }: {
   project: Project;
+  locale: Locale;
   as?: "h2" | "h3";
   /** Load the image right away, for cards at the top of a page. */
   eager?: boolean;
@@ -20,7 +23,7 @@ export default function ProjectCard({
   return (
     <article>
       <Link
-        href={`/work/${project.slug}`}
+        href={localePath(locale, `/work/${project.slug}`)}
         transitionTypes={projectTransitionTypes(project.slug)}
         className="group flex flex-col gap-4"
       >

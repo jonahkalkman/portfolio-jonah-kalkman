@@ -2,8 +2,9 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { splitLocale } from "../i18n/config";
 
-/** The current path and hash, to mark the active link in a menu. */
+/** The current path, without the language, and hash, to mark the active link in a menu. */
 export function useNavLocation() {
   const pathname = usePathname();
   const [hash, setHash] = useState("");
@@ -32,5 +33,5 @@ export function useNavLocation() {
     };
   }, [pathname]);
 
-  return { pathname, hash };
+  return { path: splitLocale(pathname).path, hash };
 }

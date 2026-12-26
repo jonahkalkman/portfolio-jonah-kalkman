@@ -1,10 +1,16 @@
 import type { MetadataRoute } from "next";
-import { projects } from "./lib/projects";
-import { SITE_URL } from "./lib/site";
+import { locales } from "./i18n/config";
+import { projectSlugs } from "./lib/projects";
+import { languageUrls, pageUrl } from "./lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const projectPaths = projects.map(({ slug }) => `/work/${slug}`);
-  const paths = ["", "/work", "/about", ...projectPaths];
+  const projectPaths = projectSlugs.map((slug) => `/work/${slug}`);
+  const paths = ["/", "/work", "/about", ...projectPaths];
 
-  return paths.map((path) => ({ url: `${SITE_URL}${path}` }));
+  return paths.flatMap((path) =>
+    locales.map((locale) => ({
+      url: pageUrl(locale, path),
+      alternates: { languages: languageUrls(path) },
+    })),
+  );
 }

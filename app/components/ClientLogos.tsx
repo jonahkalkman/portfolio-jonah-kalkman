@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import RevealOnScroll from "./RevealOnScroll";
+import type { Locale } from "../i18n/config";
+import { getDictionary } from "../i18n/dictionaries";
 
 const logos = [
   {
@@ -64,7 +66,9 @@ const logos = [
 // wider than any screen, so the loop never shows a gap.
 const marqueeLogos = [...logos, ...logos, ...logos, ...logos];
 
-export default function ClientLogos() {
+export default function ClientLogos({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale).clients;
+
   return (
     <section className="mb-16 full-bleed flex flex-col gap-6 bg-surface py-10 md:mb-24 md:gap-8 md:py-14 lg:mb-36">
       <RevealOnScroll
@@ -72,7 +76,7 @@ export default function ClientLogos() {
         fade
         className="px-4 text-center text-base font-normal text-balance"
       >
-        Meer dan 50+ projecten met klanten zoals
+        {t.title}
       </RevealOnScroll>
       <div className="relative">
         <div className="overflow-hidden py-2 motion-reduce:overflow-x-auto">

@@ -3,9 +3,14 @@ import ArrowLink from "./ArrowLink";
 import ProjectImage, { projectTransitionTypes } from "./ProjectImage";
 import RevealOnScroll from "./RevealOnScroll";
 import RevealWords from "./RevealWords";
-import { highlightedProjects } from "../lib/projects";
+import { getProjects } from "../lib/projects";
+import { localePath, type Locale } from "../i18n/config";
+import { getDictionary } from "../i18n/dictionaries";
 
-export default function RecentWork() {
+export default function RecentWork({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale).work;
+  const projects = getProjects(locale).filter(({ highlighted }) => highlighted);
+
   return (
     <section className="flex flex-col gap-8 py-12 md:gap-10 md:py-16 lg:gap-14 lg:py-24">
       <div className="grid grid-cols-1 items-end gap-x-4 gap-y-6 lg:grid-cols-12">
@@ -14,27 +19,27 @@ export default function RecentWork() {
           stagger={50}
           className="type-display text-3xl md:text-7xl lg:col-span-7 xl:text-6xl"
         >
-          Een selectie van mijn werk
+          {t.title}
         </RevealWords>
         <RevealOnScroll
           fade
           delay={250}
           className="lg:col-span-5 lg:justify-self-end"
         >
-          <ArrowLink href="/work" className="md:text-lg">
-            Alle projecten
+          <ArrowLink href={localePath(locale, "/work")} className="md:text-lg">
+            {t.all}
           </ArrowLink>
         </RevealOnScroll>
       </div>
       <div className="grid grid-cols-1 gap-x-4 gap-y-10 md:grid-cols-12 lg:gap-y-14">
-        {highlightedProjects.map((project, index) => {
+        {projects.map((project, index) => {
           // Rows alternate between wide/narrow and narrow/wide.
           const wide = index % 4 === 0 || index % 4 === 3;
 
           return (
             <Link
               key={project.slug}
-              href={`/work/${project.slug}`}
+              href={localePath(locale, `/work/${project.slug}`)}
               transitionTypes={projectTransitionTypes(project.slug)}
               className={`group flex flex-col gap-4 ${
                 wide ? "md:col-span-7" : "md:col-span-5"

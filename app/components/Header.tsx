@@ -3,16 +3,21 @@ import Link from "next/link";
 import ContactButton from "./ContactButton";
 import HeaderBar from "./HeaderBar";
 import HeaderNav from "./HeaderNav";
+import LanguageSwitcher from "./LanguageSwitcher";
 import MobileMenu from "./MobileMenu";
+import { localePath, type Locale } from "../i18n/config";
+import { getDictionary } from "../i18n/dictionaries";
 
-export default function Header() {
+export default function Header({ locale }: { locale: Locale }) {
+  const { menu, site } = getDictionary(locale);
+
   return (
     <HeaderBar>
-      <div className="hero-fade container mx-auto flex items-center justify-between px-4 py-5 md:px-10">
+      <div className="hero-fade container mx-auto flex items-center justify-between gap-6 px-4 py-5 md:px-10">
         <div className="flex flex-1 items-center">
-          <Link href="/" className="group/logo relative">
+          <Link href={localePath(locale, "/")} className="group/logo relative">
             <span className="block text-xl leading-6 font-medium tracking-tight transition-transform duration-500 group-hover/logo:translate-x-10 group-focus-visible/logo:translate-x-10 motion-reduce:transition-none">
-              Jonah Kalkman
+              {site.name}
             </span>
             {/* Absolute, so the photo never changes the header layout. The name
                 slides over to make room for it. */}
@@ -31,12 +36,13 @@ export default function Header() {
             </span>
           </Link>
         </div>
-        <HeaderNav />
+        <HeaderNav locale={locale} labels={menu.links} />
         {/* The negative margin keeps the button from making the header taller. */}
-        <div className="-my-3 flex flex-1 items-center justify-end max-md:hidden">
-          <ContactButton />
+        <div className="-my-3 flex flex-1 items-center justify-end gap-6 max-md:hidden">
+          <LanguageSwitcher t={menu} />
+          <ContactButton label={menu.contact} />
         </div>
-        <MobileMenu />
+        <MobileMenu locale={locale} name={site.name} t={menu} />
       </div>
     </HeaderBar>
   );

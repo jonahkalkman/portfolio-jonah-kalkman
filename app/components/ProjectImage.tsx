@@ -16,7 +16,7 @@ export const projectTransitionTypes = (slug: string) => [`project-${slug}`];
  * already loaded. The move looks best between frames of the same proportions.
  */
 export default function ProjectImage({
-  project: { slug, image },
+  project: { slug, image, imageAlt },
   className,
   imageClassName = "",
   portrait = false,
@@ -44,7 +44,7 @@ export default function ProjectImage({
           className={`object-cover ${imageClassName}`}
           style={{ objectPosition: portrait ? undefined : image.position }}
           src={image.src}
-          alt={image.alt}
+          alt={imageAlt}
           fill
           sizes="100vw"
           decoding="sync"

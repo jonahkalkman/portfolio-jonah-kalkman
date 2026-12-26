@@ -6,51 +6,36 @@ import {
 } from "lucide-react";
 import AboutBlock from "./AboutBlock";
 import RevealOnScroll from "./RevealOnScroll";
+import type { Locale } from "../i18n/config";
+import { getDictionary } from "../i18n/dictionaries";
 
+// `key` is the name of the skill in the language files.
 const skills = [
-  {
-    title: "Frontend",
-    icon: CodeIcon,
-    description:
-      "React, Next.js en TypeScript voor moderne, toegankelijke webapplicaties.",
-  },
-  {
-    title: "Mobiel",
-    icon: SmartphoneIcon,
-    description:
-      "React Native voor native iOS- en Android-apps vanuit één codebase.",
-  },
-  {
-    title: "Design & UI",
-    icon: PenToolIcon,
-    description:
-      "Pixel-perfecte interfaces die een merkidentiteit vertalen naar responsieve ervaringen.",
-  },
-  {
-    title: "Samenwerken",
-    icon: HandshakeIcon,
-    description:
-      "Samen met bureaus en merken producten bouwen, van concept tot lancering.",
-  },
-];
+  { key: "frontend", icon: CodeIcon },
+  { key: "mobile", icon: SmartphoneIcon },
+  { key: "design", icon: PenToolIcon },
+  { key: "collaboration", icon: HandshakeIcon },
+] as const;
 
-export default function SkillsSection() {
+export default function SkillsSection({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale).skills;
+
   return (
-    <AboutBlock title="Wat ik meebreng">
+    <AboutBlock title={t.title}>
       <dl className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-6">
-        {skills.map(({ title, icon: Icon, description }, i) => (
+        {skills.map(({ key, icon: Icon }, i) => (
           <RevealOnScroll
-            key={title}
+            key={key}
             fade
             delay={(i % 2) * 100}
             className="flex flex-col gap-3 bg-surface p-6 lg:p-8 lg:pb-12"
           >
             <dt className="flex items-center gap-3 text-lg md:text-2xl font-medium tracking-tight">
               <Icon aria-hidden="true" className="size-6 shrink-0 text-accent" />
-              {title}
+              {t.items[key].title}
             </dt>
             <dd className="max-w-[48ch] text-base md:text-lg text-pretty text-foreground/60">
-              {description}
+              {t.items[key].description}
             </dd>
           </RevealOnScroll>
         ))}

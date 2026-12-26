@@ -4,31 +4,10 @@ import RevealOnScroll from "./RevealOnScroll";
 import RevealWords from "./RevealWords";
 import { useReducedMotion } from "../lib/reducedMotion";
 import { useScrollProgress } from "../lib/useScrollProgress";
+import type { Dictionary } from "../i18n/dictionaries";
 
-const steps = [
-  {
-    title: "Kennismaken",
-    description:
-      "We bespreken je doelen, doelgroep en wat het project moet opleveren.",
-  },
-  {
-    title: "Ontwerpen",
-    description:
-      "Van wireframe naar een uitgewerkt ontwerp, in overleg en met snelle feedbackrondes.",
-  },
-  {
-    title: "Bouwen",
-    description:
-      "Ik bouw het ontwerp pixel-perfect uit met Next.js of React Native.",
-  },
-  {
-    title: "Live en doorontwikkelen",
-    description:
-      "Na de lancering blijf ik meten, verbeteren en uitbreiden waar nodig.",
-  },
-];
-
-export default function ScrollStory() {
+export default function ScrollStory({ t }: { t: Dictionary["process"] }) {
+  const { steps } = t;
   const { ref: sectionRef, progress } = useScrollProgress<HTMLElement>();
   const reduced = useReducedMotion();
 
@@ -42,7 +21,7 @@ export default function ScrollStory() {
     // text and lines below derive from them.
     <section
       ref={sectionRef}
-      aria-label="Werkwijze"
+      aria-label={t.label}
       className="relative full-bleed bg-background text-foreground [--background:#0f0f0f] [--foreground:#ffffff]"
       style={{ height: reduced ? "auto" : `${steps.length * 60 + 40}vh` }}
     >
@@ -58,7 +37,7 @@ export default function ScrollStory() {
           stagger={50}
           className="type-display text-3xl md:text-7xl lg:col-span-9 xl:text-8xl"
         >
-          Van idee naar live, in vier stappen
+          {t.title}
         </RevealWords>
         <div
           aria-hidden

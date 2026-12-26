@@ -1,47 +1,63 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import ArrowLink from "../../components/ArrowLink";
-import JsonLd from "../../components/JsonLd";
-import PageShell from "../../components/PageShell";
-import ProjectCard from "../../components/ProjectCard";
-import ProjectImage from "../../components/ProjectImage";
-import RevealOnScroll from "../../components/RevealOnScroll";
-import RevealWords from "../../components/RevealWords";
-import Spec from "../../components/Spec";
-import WorkTogetherSection from "../../components/WorkTogetherSection";
-import { projects } from "../../lib/projects";
-import { openGraph, personJsonLd, projectJsonLd } from "../../lib/site";
-
-export const dynamicParams = false;
+import ArrowLink from "../../../components/ArrowLink";
+import JsonLd from "../../../components/JsonLd";
+import PageShell from "../../../components/PageShell";
+import ProjectCard from "../../../components/ProjectCard";
+import ProjectImage from "../../../components/ProjectImage";
+import RevealOnScroll from "../../../components/RevealOnScroll";
+import RevealWords from "../../../components/RevealWords";
+import Spec from "../../../components/Spec";
+import WorkTogetherSection from "../../../components/WorkTogetherSection";
+import { localePath } from "../../../i18n/config";
+import { fillText, getDictionary } from "../../../i18n/dictionaries";
+import { readLocale } from "../../../i18n/readLocale";
+import { getProjects, projectSlugs } from "../../../lib/projects";
+import {
+  pageMetadata,
+  personJsonLd,
+  projectJsonLd,
+} from "../../../lib/site";
 
 export function generateStaticParams() {
-  return projects.map(({ slug }) => ({ slug }));
+  return projectSlugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
   params,
-}: PageProps<"/work/[slug]">): Promise<Metadata> {
+}: PageProps<"/[lang]/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const project = projects.find((item) => item.slug === slug);
-  if (!project) return {};
+  const locale = await readLocale(params);
+  const project = getProjects(locale).find((item) => item.slug === slug);
+  if (!project) return { title: getDictionary(locale).notFound.metaTitle };
 
-  const stack =
-    project.stack &&
-    ` met ${new Intl.ListFormat("nl").format(project.stack)}`;
+  const { metaDescription, metaDescriptionWithStack } =
+    getDictionary(locale).project;
+  const { title, description, role, stack } = project;
 
-  return {
-    title: project.title,
-    description: `${project.description} ${project.role} door Jonah Kalkman${stack ?? ""}.`,
+  return pageMetadata({
+    locale,
+    path: `/work/${slug}`,
+    title,
+    description: fillText(stack ? metaDescriptionWithStack : metaDescription, {
+      description,
+      role,
+      stack: new Intl.ListFormat(locale).format(stack ?? []),
+    }),
     // Each project needs its own image in public/images/share.
-    openGraph: openGraph(project.slug, project.image.alt),
-  };
+    shareImage: slug,
+    shareImageAlt: project.imageAlt,
+  });
 }
 
 export default async function ProjectPage({
   params,
-}: PageProps<"/work/[slug]">) {
+}: PageProps<"/[lang]/work/[slug]">) {
   const { slug } = await params;
+  const locale = await readLocale(params);
+  const { project: t, work } = getDictionary(locale);
+  const projects = getProjects(locale);
   const index = projects.findIndex((item) => item.slug === slug);
   if (index === -1) notFound();
 
@@ -49,14 +65,14 @@ export default async function ProjectPage({
   const others = [1, 2].map((step) => projects[(index + step) % projects.length]);
   const { detailImage } = project;
   const specs = [
-    { label: "Stack", value: project.stack?.join(", ") },
-    { label: "Rol", value: project.role },
-    { label: "Design", value: project.designer },
+    { label: t.stack, value: project.stack?.join(", ") },
+    { label: t.role, value: project.role },
+    { label: t.design, value: project.designer },
   ].filter((spec) => spec.value);
 
   return (
-    <PageShell>
-      <JsonLd graph={[...projectJsonLd(project), personJsonLd]} />
+    <PageShell locale={locale}>
+      <JsonLd graph={[...projectJsonLd(project, locale), personJsonLd(locale)]} />
       <section className="grid grid-cols-1 items-end gap-x-4 gap-y-6 pt-6 pb-10 md:gap-y-10 md:pt-12 md:pb-16 lg:grid-cols-12 lg:pt-28 lg:pb-24">
         <RevealWords
           as="h1"
@@ -99,7 +115,7 @@ export default async function ProjectPage({
           fade
           className="text-base text-foreground/60 md:text-lg lg:col-span-3 lg:pt-2"
         >
-          Over het project
+          {t.about}
         </RevealOnScroll>
         <div className="flex flex-col items-start gap-6 md:gap-10 lg:col-span-9">
           <RevealWords
@@ -116,7 +132,7 @@ export default async function ProjectPage({
                 rel="noopener noreferrer"
                 className="md:text-lg"
               >
-                Bekijk website
+                {t.website}
               </ArrowLink>
             </RevealOnScroll>
           )}
@@ -130,7 +146,7 @@ export default async function ProjectPage({
             <Image
               className="h-auto w-full"
               src={detailImage.src}
-              alt={detailImage.alt}
+              alt={project.detailImageAlt ?? ""}
               width={detailImage.width}
               height={detailImage.height}
               sizes="(min-width: 1024px) 75vw, 100vw"
@@ -146,11 +162,14 @@ export default async function ProjectPage({
             stagger={50}
             className="type-display text-3xl md:text-6xl lg:text-[min(5vw,5rem)]"
           >
-            Andere projecten
+            {t.others}
           </RevealWords>
           <RevealOnScroll fade delay={250}>
-            <ArrowLink href="/work" className="md:text-lg">
-              Alle projecten
+            <ArrowLink
+              href={localePath(locale, "/work")}
+              className="md:text-lg"
+            >
+              {work.all}
             </ArrowLink>
           </RevealOnScroll>
         </div>
@@ -159,6 +178,7 @@ export default async function ProjectPage({
             <ProjectCard
               key={other.slug}
               project={other}
+              locale={locale}
               as="h3"
               delay={i * 100}
             />
@@ -166,7 +186,7 @@ export default async function ProjectPage({
         </div>
       </section>
 
-      <WorkTogetherSection />
+      <WorkTogetherSection locale={locale} />
     </PageShell>
   );
 }
