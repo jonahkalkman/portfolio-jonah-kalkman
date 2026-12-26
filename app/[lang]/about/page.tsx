@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import AboutSection from "../../components/AboutSection";
-import JsonLd from "../../components/JsonLd";
-import PageShell from "../../components/PageShell";
-import ResumeTimeline from "../../components/ResumeTimeline";
-import SkillsSection from "../../components/SkillsSection";
-import ToolsSection from "../../components/ToolsSection";
-import WorkTogetherSection from "../../components/WorkTogetherSection";
+import AboutSection from "../../components/about/AboutSection";
+import JsonLd from "../../components/layout/JsonLd";
+import PageShell from "../../components/layout/PageShell";
+import ResumeTimeline from "../../components/about/ResumeTimeline";
+import SkillsSection from "../../components/about/SkillsSection";
+import ToolsSection from "../../components/about/ToolsSection";
+import WorkTogetherSection from "../../components/layout/WorkTogetherSection";
 import { getDictionary } from "../../i18n/dictionaries";
 import { readLocale } from "../../i18n/readLocale";
 import {

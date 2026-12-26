@@ -184,24 +184,6 @@
       }
     }
   },
-  "usps": [
-    {
-      "title": "Fast and accessible",
-      "description": "High-performance interfaces that score well on speed and work for everyone."
-    },
-    {
-      "title": "Design and code in one hand",
-      "description": "I think along about the design and build it myself, so nothing gets lost between the two."
-    },
-    {
-      "title": "Web and native apps",
-      "description": "From Next.js websites to React Native apps, with one trusted tech stack."
-    },
-    {
-      "title": "Direct contact",
-      "description": "Short lines and clear communication with the person who builds it."
-    }
-  ],
   "work": {
     "meta": {
       "title": "Work: websites and apps",

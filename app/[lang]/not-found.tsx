@@ -1,6 +1,6 @@
-import CurrentLocale from "../components/CurrentLocale";
-import NotFoundSection from "../components/NotFoundSection";
-import PageShell from "../components/PageShell";
+import CurrentLocale from "../components/not-found/CurrentLocale";
+import NotFoundSection from "../components/not-found/NotFoundSection";
+import PageShell from "../components/layout/PageShell";
 import type { Locale } from "../i18n/config";
 
 const page = (locale: Locale) => (

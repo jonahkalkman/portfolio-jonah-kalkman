@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import ClientLogos from "../components/ClientLogos";
-import HeroIntro from "../components/HeroIntro";
-import HeroSection from "../components/HeroSection";
-import JsonLd from "../components/JsonLd";
-import PageShell from "../components/PageShell";
-import RecentWork from "../components/RecentWork";
-import ScrollStory from "../components/ScrollStory";
-import ServicesSection from "../components/ServicesSection";
-import StatementSection from "../components/StatementSection";
-import WorkTogetherSection from "../components/WorkTogetherSection";
+import ClientLogos from "../components/home/ClientLogos";
+import HeroIntro from "../components/home/HeroIntro";
+import HeroSection from "../components/home/HeroSection";
+import JsonLd from "../components/layout/JsonLd";
+import PageShell from "../components/layout/PageShell";
+import RecentWork from "../components/home/RecentWork";
+import ScrollStory from "../components/home/ScrollStory";
+import ServicesSection from "../components/home/ServicesSection";
+import StatementSection from "../components/home/StatementSection";
+import WorkTogetherSection from "../components/layout/WorkTogetherSection";
 import { getDictionary } from "../i18n/dictionaries";
 import { readLocale } from "../i18n/readLocale";
 import {

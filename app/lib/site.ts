@@ -11,7 +11,6 @@ import { getDictionary } from "../i18n/dictionaries";
 
 export const SITE_URL = "https://jonahkalkman.nl";
 
-/** Full address of a page in a language. */
 export const pageUrl = (locale: Locale, path: string) =>
   `${SITE_URL}${localePath(locale, path)}`.replace(/\/$/, "");
 
@@ -99,7 +98,6 @@ export function personJsonLd(locale: Locale) {
   };
 }
 
-/** Describes a project and where its page sits in the site. */
 export function projectJsonLd(project: Project, locale: Locale) {
   const { menu, project: t } = getDictionary(locale);
   const url = pageUrl(locale, `/work/${project.slug}`);

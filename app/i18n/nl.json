@@ -184,24 +184,6 @@
       }
     }
   },
-  "usps": [
-    {
-      "title": "Snel en toegankelijk",
-      "description": "Performante interfaces die goed scoren op snelheid en voor iedereen bruikbaar zijn."
-    },
-    {
-      "title": "Design en code in één hand",
-      "description": "Ik denk mee over ontwerp én bouw het zelf, zonder overdrachtsverlies tussen die twee."
-    },
-    {
-      "title": "Web en native apps",
-      "description": "Van Next.js-websites tot React Native-apps, vanuit één vertrouwde techstack."
-    },
-    {
-      "title": "Direct contact",
-      "description": "Korte lijnen en duidelijke communicatie met de persoon die het bouwt."
-    }
-  ],
   "work": {
     "meta": {
       "title": "Projecten: websites en apps",

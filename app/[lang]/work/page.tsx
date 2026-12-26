@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import PageShell from "../../components/PageShell";
-import WorkOverview from "../../components/WorkOverview";
-import WorkTogetherSection from "../../components/WorkTogetherSection";
+import PageShell from "../../components/layout/PageShell";
+import WorkOverview from "../../components/work/WorkOverview";
+import WorkTogetherSection from "../../components/layout/WorkTogetherSection";
 import { getDictionary } from "../../i18n/dictionaries";
 import { readLocale } from "../../i18n/readLocale";
 import { pageMetadata } from "../../lib/site";

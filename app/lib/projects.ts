@@ -26,7 +26,6 @@ type ProjectData = {
 
 type ProjectTexts = {
   title: string;
-  /** What I did in the project. */
   role: string;
   description: string;
   about: string;
@@ -120,7 +119,6 @@ const projects: ProjectData[] = [
 
 export const projectSlugs = projects.map(({ slug }) => slug);
 
-/** All projects with their texts, in the order of the site. */
 export function getProjects(locale: Locale): Project[] {
   const texts: Record<ProjectData["slug"], ProjectTexts> =
     getDictionary(locale).projects;

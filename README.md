@@ -32,7 +32,10 @@ The site then runs on [localhost:3000](http://localhost:3000).
 | `app/[lang]/about` | "Over mij" |
 | `app/[lang]/work` | Projects overview, and a page per project in `[slug]` |
 | `app/i18n` | All texts in Dutch and English, and the language settings |
-| `app/components` | Sections and shared components |
+| `app/components/home`, `about`, `work`, `not-found` | Sections of those pages |
+| `app/components/layout` | Header, menus, footer and other parts that pages share |
+| `app/components/ui` | Buttons, links and other small parts |
+| `app/components/motion` | Text reveals and parallax |
 | `app/lib` | Project data, settings, hooks and animation helpers |
 | `app/globals.css` | Colors, type styles, animations and page transitions |
 | `public/images` | Photos, logos and project images |
@@ -46,8 +49,8 @@ The site then runs on [localhost:3000](http://localhost:3000).
 | Email address and social links | `app/lib/contact.ts` |
 | Menu | `app/lib/navLinks.ts` |
 | Hero photo and its crop | `app/lib/heroImage.ts` |
-| Client logos | `app/components/ClientLogos.tsx` |
-| Company logos and their order | `app/components/ResumeTimeline.tsx` |
+| Client logos | `app/components/home/ClientLogos.tsx` |
+| Company logos and their order | `app/components/about/ResumeTimeline.tsx` |
 | Site address and structured data | `app/lib/site.ts` |
 
 ### Languages
