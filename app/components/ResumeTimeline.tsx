@@ -1,7 +1,9 @@
-import Timeline, { type TimelineItem } from "./Timeline";
+import Image from "next/image";
+import AboutBlock from "./AboutBlock";
+import RevealOnScroll from "./RevealOnScroll";
 
-// Jobs only, with the dates from LinkedIn.
-const timeline: TimelineItem[] = [
+// Newest first, with the dates from LinkedIn.
+const jobs = [
   {
     period: "aug. 2024 – heden",
     title: "Senior Developer",
@@ -50,5 +52,37 @@ const timeline: TimelineItem[] = [
 ];
 
 export default function ResumeTimeline() {
-  return <Timeline id="resume" title="Waar ik heb gewerkt" items={timeline} />;
+  return (
+    <AboutBlock id="resume" title="Waar ik heb gewerkt">
+      <ol role="list" className="mt-4 flex flex-col lg:mt-6">
+        {jobs.map((job) => (
+          <li
+            key={job.organization}
+            className="border-b border-dashed border-foreground/15 py-6 md:py-8 last:border-b-0 last:pb-0"
+          >
+            <RevealOnScroll fade className="flex items-start gap-4 md:gap-6">
+              <Image
+                src={job.logo}
+                alt=""
+                width={96}
+                height={96}
+                className="size-10 shrink-0 object-cover md:size-12"
+              />
+              <div className="flex flex-col gap-1">
+                <h3 className="text-lg font-medium tracking-tight text-balance md:text-2xl">
+                  {job.title} @ {job.organization}
+                </h3>
+                <p className="text-base text-foreground/60">
+                  {job.period} · {job.location}
+                </p>
+                <p className="mt-2 max-w-[64ch] text-base text-pretty text-foreground/60 md:text-lg">
+                  {job.description}
+                </p>
+              </div>
+            </RevealOnScroll>
+          </li>
+        ))}
+      </ol>
+    </AboutBlock>
+  );
 }

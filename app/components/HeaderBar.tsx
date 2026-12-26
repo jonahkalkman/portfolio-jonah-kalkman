@@ -49,7 +49,7 @@ export default function HeaderBar({ children }: { children: ReactNode }) {
     // full-screen mobile menu inside the header.
     <header
       onFocus={() => setHidden(false)}
-      className={`sticky top-0 z-50 ml-[calc(50%-50vw)] w-screen bg-background transition-[translate] duration-300 ease-out after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-foreground/15 after:transition-opacity after:duration-300 motion-reduce:transition-none ${
+      className={`sticky top-0 z-50 full-bleed bg-background transition-[translate] duration-300 ease-out after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-foreground/15 after:transition-opacity after:duration-300 motion-reduce:transition-none ${
         scrolled ? "after:opacity-100" : "after:opacity-0"
       } ${hidden ? "-translate-y-full" : ""}`}
       style={{ viewTransitionName: "site-header" }}

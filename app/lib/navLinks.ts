@@ -20,22 +20,9 @@ export const navLinks = [
   },
 ] as const;
 
-export function isNavLinkActive(
-  href: string,
-  pathname: string,
-  hash = "",
-): boolean {
-  if (href.startsWith("mailto:")) return false;
+/** Whether a link points to the current page and, if it has one, the hash. */
+export function isNavLinkActive(href: string, pathname: string, hash: string) {
+  const [path, target] = href.split("#");
 
-  const [path = "/", hrefHash] = href.split("#");
-  const normalizedPath = path || "/";
-
-  if (normalizedPath !== pathname) return false;
-
-  if (hrefHash) {
-    const normalizedHash = hash.replace(/^#/, "");
-    return normalizedHash === hrefHash;
-  }
-
-  return true;
+  return path === pathname && (!target || hash === `#${target}`);
 }

@@ -69,7 +69,7 @@ export default async function ProjectPage({
           <RevealWords
             as="p"
             delay={250}
-            className="max-w-[44ch] text-lg md:text-xl tracking-tight text-pretty"
+            className="max-w-[44ch] text-lg tracking-tight text-pretty md:text-xl"
           >
             {project.description}
           </RevealWords>
@@ -88,7 +88,7 @@ export default async function ProjectPage({
       <RevealOnScroll fade delay={300} freshLoadOnly>
         <ProjectImage
           project={project}
-          className="ml-[calc(50%-50vw)] aspect-16/10 w-screen"
+          className="full-bleed aspect-16/10"
           eager
         />
       </RevealOnScroll>

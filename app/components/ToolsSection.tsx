@@ -29,7 +29,7 @@ export default function ToolsSection() {
             key={tool.name}
             fade
             delay={(i % 4) * 75}
-            className="bg-foreground/4 px-4 py-3 lg:px-5 lg:py-4"
+            className="bg-surface px-4 py-3 lg:px-5 lg:py-4"
           >
             <dt className="text-base md:text-lg font-medium">{tool.name}</dt>
             <dd className="text-base text-foreground/60">{tool.use}</dd>

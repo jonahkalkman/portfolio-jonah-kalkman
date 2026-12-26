@@ -43,7 +43,7 @@ export default function SkillsSection() {
             key={title}
             fade
             delay={(i % 2) * 100}
-            className="flex flex-col gap-3 bg-foreground/4 p-6 lg:p-8 lg:pb-12"
+            className="flex flex-col gap-3 bg-surface p-6 lg:p-8 lg:pb-12"
           >
             <dt className="flex items-center gap-3 text-lg md:text-2xl font-medium tracking-tight">
               <Icon aria-hidden="true" className="size-6 shrink-0 text-accent" />

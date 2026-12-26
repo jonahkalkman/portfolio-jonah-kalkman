@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { heroImage, heroImageCrop } from "../lib/heroImage";
-import { playRasterReveal } from "../lib/rasterReveal";
+import { buildUpPhoto, flyIntoPlace } from "../lib/introAnimations";
 import { prefersReducedMotion } from "../lib/reducedMotion";
 import { useIsNavigation } from "../lib/useIsNavigation";
 
@@ -24,8 +24,10 @@ const opensAtSection = () => {
   );
 };
 
-const nextFrame = () =>
-  new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+const twoFrames = () =>
+  new Promise<void>((resolve) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+  });
 
 /**
  * Wraps the page. Shows a white load screen on which the hero image builds up
@@ -41,7 +43,7 @@ export default function HeroIntro({ children }: { children: ReactNode }) {
   const [phase, setPhase] = useState<Phase>(skipIntro ? "done" : "pending");
   const [showOverlay, setShowOverlay] = useState(!skipIntro);
   const wrapRef = useRef<HTMLDivElement>(null);
-  const bgRef = useRef<HTMLDivElement>(null);
+  const backgroundRef = useRef<HTMLDivElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -49,23 +51,16 @@ export default function HeroIntro({ children }: { children: ReactNode }) {
     if (skipIntro) return;
 
     let cancelled = false;
-    const animations: Animation[] = [];
-    let cancelReveal = () => {};
-    let followFrame = 0;
+    const cancelSteps: (() => void)[] = [];
 
     const unlockScroll = () => {
       document.body.style.overflow = "";
       window.history.scrollRestoration = "auto";
     };
-    /** Shows the page without (the rest of) the intro. */
-    const showPage = () => {
-      setPhase("done");
-      setShowOverlay(false);
-      unlockScroll();
-    };
 
-    const run = async () => {
-      if (opensAtSection()) return showPage();
+    /** Returns early when there is nothing (more) to play. */
+    const play = async () => {
+      if (opensAtSection()) return;
 
       // After a reload the browser returns to the old scroll position. The hero,
       // and so the place the photo flies to, would then be out of view.
@@ -73,9 +68,12 @@ export default function HeroIntro({ children }: { children: ReactNode }) {
       jumpToTop();
 
       const box = boxRef.current;
-      const bg = bgRef.current;
+      const background = backgroundRef.current;
+      const canvas = canvasRef.current;
       const img = box?.querySelector("img");
-      if (prefersReducedMotion() || !box || !bg || !img) return showPage();
+      const target = wrapRef.current?.querySelector("[data-hero-image]");
+      if (!box || !background || !canvas || !img || !target) return;
+      if (prefersReducedMotion()) return;
 
       document.body.style.overflow = "hidden";
 
@@ -83,113 +81,56 @@ export default function HeroIntro({ children }: { children: ReactNode }) {
       await img.decode().catch(() => {});
       if (cancelled) return;
 
-      const canvas = canvasRef.current;
-      const reveal = canvas && playRasterReveal(canvas, img, 900);
-      if (reveal) {
-        cancelReveal = reveal.cancel;
-        await reveal.finished;
-        if (cancelled) return;
-        // Swap the finished canvas for the identical real image.
-        img.style.opacity = "1";
-        animations.push(
-          canvas.animate([{ opacity: 1 }, { opacity: 0 }], {
-            duration: 150,
-            fill: "forwards",
-          }),
-        );
-      } else {
-        // No WebGL: simply fade the image in.
-        const fadeIn = img.animate([{ opacity: 0 }, { opacity: 1 }], {
-          duration: 600,
-          fill: "forwards",
-        });
-        animations.push(fadeIn);
-        await fadeIn.finished.catch(() => {});
-        if (cancelled) return;
-      }
-
-      const target = wrapRef.current?.querySelector("[data-hero-image]");
-      if (!target) return showPage();
+      const buildUp = buildUpPhoto(img, canvas);
+      cancelSteps.push(buildUp.cancel);
+      await buildUp.finished;
+      if (cancelled) return;
 
       // The browser can still have scrolled in the meantime.
       if (window.scrollY > 0) {
         jumpToTop();
         // Give the parallax of the hero photo time to follow.
-        await nextFrame();
-        await nextFrame();
+        await twoFrames();
         if (cancelled) return;
       }
-      // Put the photo in its final place and size, and let it fly there from
-      // where it was. It then ends without a transform, so exactly like the photo
-      // in the hero that takes over.
-      const from = box.getBoundingClientRect();
-      const to = target.getBoundingClientRect();
-      box.style.position = "fixed";
-      box.style.transformOrigin = "0 0";
-      const followHero = () => {
-        const { left, top, width } = target.getBoundingClientRect();
-        box.style.left = `${left}px`;
-        box.style.top = `${top}px`;
-        box.style.width = `${width}px`;
-        followFrame = requestAnimationFrame(followHero);
-      };
-      // Every frame, because the hero can still move, such as when the window is
-      // resized during the flight.
-      followHero();
 
       setPhase("moving");
-      const move = box.animate(
-        [
-          {
-            transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width})`,
-          },
-          { transform: "none" },
-        ],
-        { duration: 1100, easing: "cubic-bezier(0.76, 0, 0.24, 1)" },
-      );
-      const fade = bg.animate([{ opacity: 1 }, { opacity: 0 }], {
-        duration: 700,
-        delay: 350,
-        easing: "ease",
-        fill: "forwards",
-      });
-      animations.push(move, fade);
-
-      await move.finished.catch(() => {});
+      const flight = flyIntoPlace(box, background, target);
+      cancelSteps.push(flight.cancel);
+      await flight.finished;
       if (cancelled) return;
-      // Reveal the real image first, keep the overlay on top for two more
-      // frames so there is never a gap (or a quality pop) between them.
+
+      // Reveal the real image first and keep the overlay on top a little longer,
+      // so there is never a gap (or a quality pop) between them.
       setPhase("done");
       unlockScroll();
-      await nextFrame();
-      await nextFrame();
-      if (cancelled) return;
-      cancelAnimationFrame(followFrame);
-      setShowOverlay(false);
+      await twoFrames();
     };
 
-    run();
+    // Also when something fails: the page should never stay hidden.
+    play().finally(() => {
+      if (cancelled) return;
+      setPhase("done");
+      setShowOverlay(false);
+      unlockScroll();
+    });
+
     return () => {
       cancelled = true;
-      cancelReveal();
-      cancelAnimationFrame(followFrame);
-      animations.forEach((animation) => animation.cancel());
+      cancelSteps.forEach((cancel) => cancel());
       unlockScroll();
     };
   }, [skipIntro]);
 
   return (
     <div ref={wrapRef} data-intro={phase}>
-      <noscript>
-        <style>{`.intro-overlay{display:none}[data-intro] .hero-reveal,[data-intro] .hero-fade,[data-intro] .word-reveal-inner{opacity:1!important;transform:none!important}[data-intro] [data-hero-image]{visibility:visible!important}`}</style>
-      </noscript>
       {children}
       {showOverlay && (
         <div
           aria-hidden
           className="intro-overlay pointer-events-none fixed inset-0 z-[200]"
         >
-          <div ref={bgRef} className="absolute inset-0 bg-white" />
+          <div ref={backgroundRef} className="absolute inset-0 bg-white" />
           <div className="absolute inset-0 flex items-center justify-center">
             <div
               ref={boxRef}

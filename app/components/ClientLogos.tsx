@@ -2,13 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import RevealOnScroll from "./RevealOnScroll";
 
-type Logo = {
-  src: string;
-  alt: string;
-  href: string;
-};
-
-const logos: readonly Logo[] = [
+const logos = [
   {
     src: "/images/tpw-logo.png",
     alt: "The Perfect Wedding",
@@ -72,7 +66,7 @@ const marqueeLogos = [...logos, ...logos, ...logos, ...logos];
 
 export default function ClientLogos() {
   return (
-    <section className="mb-16 ml-[calc(50%-50vw)] flex w-screen flex-col gap-6 bg-surface py-10 md:mb-24 md:gap-8 md:py-14 lg:mb-36">
+    <section className="mb-16 full-bleed flex flex-col gap-6 bg-surface py-10 md:mb-24 md:gap-8 md:py-14 lg:mb-36">
       <RevealOnScroll
         as="p"
         fade
@@ -80,35 +74,37 @@ export default function ClientLogos() {
       >
         Meer dan 50+ projecten met klanten zoals
       </RevealOnScroll>
-      <div className="relative flex items-center overflow-hidden py-2 motion-reduce:overflow-x-auto">
-        <div className="client-logos-marquee-track">
-          {marqueeLogos.map((logo, index) => {
-            // The copies are only there to fill the loop.
-            const isCopy = index >= logos.length;
+      <div className="relative">
+        <div className="overflow-hidden py-2 motion-reduce:overflow-x-auto">
+          <div className="client-logos-marquee-track">
+            {marqueeLogos.map((logo, index) => {
+              // The copies are only there to fill the loop.
+              const isCopy = index >= logos.length;
 
-            return (
-              <Link
-                className="hover:blur-xs transition-all duration-500 group shrink-0 pr-12 md:pr-20 flex justify-center"
-                href={logo.href}
-                key={`${logo.src}-${index}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-hidden={isCopy}
-                tabIndex={isCopy ? -1 : undefined}
-              >
-                <Image
-                  className="w-24 md:w-28 h-10 md:h-12 object-contain grayscale opacity-60 group-hover:scale-105 transition-all duration-500"
-                  src={logo.src}
-                  alt={isCopy ? "" : logo.alt}
-                  width={200}
-                  height={100}
-                />
-              </Link>
-            );
-          })}
+              return (
+                <Link
+                  className="group flex shrink-0 justify-center pr-12 transition-all duration-500 hover:blur-xs md:pr-20"
+                  href={logo.href}
+                  key={`${logo.src}-${index}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-hidden={isCopy}
+                  tabIndex={isCopy ? -1 : undefined}
+                >
+                  <Image
+                    className="h-10 w-24 object-contain opacity-60 grayscale transition-all duration-500 group-hover:scale-105 md:h-12 md:w-28"
+                    src={logo.src}
+                    alt={isCopy ? "" : logo.alt}
+                    width={200}
+                    height={100}
+                  />
+                </Link>
+              );
+            })}
+          </div>
         </div>
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-12 md:w-24 bg-linear-to-r from-surface to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-12 md:w-24 bg-linear-to-l from-surface to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-12 bg-linear-to-r from-surface to-transparent md:w-24" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-linear-to-l from-surface to-transparent md:w-24" />
       </div>
     </section>
   );

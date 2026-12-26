@@ -2,13 +2,16 @@ import Link from "next/link";
 import ArrowLink from "./ArrowLink";
 import RevealOnScroll from "./RevealOnScroll";
 import RevealWords from "./RevealWords";
-import SectionLabel from "./SectionLabel";
 
 export default function StatementSection() {
   return (
     <section className="grid grid-cols-1 gap-x-4 gap-y-6 pb-16 lg:grid-cols-12 lg:pb-32">
-      <RevealOnScroll fade className="lg:col-span-3 lg:pt-2">
-        <SectionLabel>Over mij</SectionLabel>
+      <RevealOnScroll
+        as="p"
+        fade
+        className="text-base text-foreground/60 md:text-sm lg:col-span-3 lg:pt-2"
+      >
+        Over mij
       </RevealOnScroll>
       <div className="flex flex-col items-start gap-8 lg:col-span-9">
         <RevealWords
@@ -19,7 +22,7 @@ export default function StatementSection() {
           met innovatieve oplossingen die ontwerp en functionaliteit
           samenbrengen.
         </RevealWords>
-        <div className="flex max-w-[60ch] flex-col gap-4 text-base md:text-lg text-pretty text-foreground/60">
+        <div className="flex max-w-[60ch] flex-col gap-4 text-base text-pretty text-foreground/60 md:text-lg">
           <RevealWords as="p" delay={200} stagger={10}>
             Ik ben senior developer en werk als creative frontend developer bij{" "}
             <Link

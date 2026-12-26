@@ -2,48 +2,43 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState, type CSSProperties } from "react";
+import {
+  useEffect,
+  useState,
+  type AnimationEvent,
+  type CSSProperties,
+} from "react";
 import ContactButton from "./ContactButton";
 import SocialLinks from "./SocialLinks";
 import { isNavLinkActive, navLinks } from "../lib/navLinks";
 import { useNavLocation } from "../lib/useNavLocation";
+
+/** `closing` keeps the panel in place until its closing animation is done. */
+type MenuState = "closed" | "open" | "closing";
 
 /** Position in the opening sequence, used for the delay in globals.css. */
 const step = (i: number) => ({ "--menu-step": i }) as CSSProperties;
 
 export default function MobileMenu() {
   const { pathname, hash } = useNavLocation();
-  const [isOpen, setIsOpen] = useState(false);
-  const [isClosing, setIsClosing] = useState(false);
-
-  const expanded = isOpen && !isClosing;
-
-  const closeMenu = () => setIsClosing(true);
+  const [state, setState] = useState<MenuState>("closed");
+  const expanded = state === "open";
+  const mounted = state !== "closed";
 
   /** The router skips the scroll when the address already has this hash. */
   const closeMenuAndScroll = (href: string) => {
-    closeMenu();
+    setState("closing");
     const target = document.getElementById(href.split("#")[1] ?? "");
     if (target && window.location.hash === `#${target.id}`) {
       requestAnimationFrame(() => target.scrollIntoView());
     }
   };
 
-  const toggleMenu = () => {
-    if (expanded) {
-      closeMenu();
-      return;
-    }
+  const handlePanelAnimationEnd = (event: AnimationEvent<HTMLElement>) => {
+    // Animations inside the panel also end up here.
+    if (event.target !== event.currentTarget) return;
 
-    setIsClosing(false);
-    setIsOpen(true);
-  };
-
-  const handlePanelAnimationEnd = (event: React.AnimationEvent<HTMLElement>) => {
-    if (event.target !== event.currentTarget || !isClosing) return;
-
-    setIsOpen(false);
-    setIsClosing(false);
+    setState((current) => (current === "closing" ? "closed" : current));
   };
 
   useEffect(() => {
@@ -53,7 +48,7 @@ export default function MobileMenu() {
     document.body.style.overflow = "hidden";
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setIsClosing(true);
+      if (event.key === "Escape") setState("closing");
     };
     window.addEventListener("keydown", onKeyDown);
 
@@ -66,16 +61,13 @@ export default function MobileMenu() {
   // The menu is only styled for phones (`md:hidden`). Close it when the screen
   // gets wider, such as when turning the phone, so the page can scroll again.
   useEffect(() => {
-    if (!isOpen) return;
+    if (!mounted) return;
 
     const wide = window.matchMedia("(min-width: 48rem)");
-    const close = () => {
-      setIsOpen(false);
-      setIsClosing(false);
-    };
+    const close = () => setState("closed");
     wide.addEventListener("change", close);
     return () => wide.removeEventListener("change", close);
-  }, [isOpen]);
+  }, [mounted]);
 
   return (
     <div className="relative z-120 md:hidden">
@@ -85,7 +77,7 @@ export default function MobileMenu() {
         aria-controls="mobile-menu-panel"
         aria-label={expanded ? "Menu sluiten" : "Menu openen"}
         className="mobile-menu-toggle relative z-210 block text-foreground transition-opacity duration-300 hover:opacity-50"
-        onClick={toggleMenu}
+        onClick={() => setState(expanded ? "closing" : "open")}
       >
         <span className="mobile-menu-icon" aria-hidden>
           <span className="mobile-menu-line" />
@@ -94,12 +86,10 @@ export default function MobileMenu() {
         </span>
       </button>
 
-      {isOpen ? (
+      {mounted && (
         <nav
           id="mobile-menu-panel"
-          className={`mobile-menu-panel fixed inset-0 z-200 flex h-dvh flex-col justify-between gap-8 overflow-y-auto bg-background px-4 pt-5 pb-8 ${
-            isClosing ? "mobile-menu-panel--closing" : "mobile-menu-panel--open"
-          }`}
+          className={`mobile-menu-panel mobile-menu-panel--${state} fixed inset-0 z-200 flex h-dvh flex-col justify-between gap-8 overflow-y-auto bg-background px-4 pt-5 pb-8`}
           onAnimationEnd={handlePanelAnimationEnd}
         >
           {/* Same place as the name in the header underneath. */}
@@ -174,7 +164,7 @@ export default function MobileMenu() {
             />
           </div>
         </nav>
-      ) : null}
+      )}
     </div>
   );
 }

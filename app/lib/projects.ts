@@ -1,4 +1,4 @@
-export type ProjectImage = {
+type Picture = {
   src: string;
   alt: string;
   width: number;
@@ -20,9 +20,9 @@ export type Project = {
   about: string;
   /** Leave out while the client's site is offline. */
   website?: string;
-  image: ProjectImage;
+  image: Picture;
   /** Shown uncropped below the text on the detail page. */
-  detailImage?: ProjectImage;
+  detailImage?: Picture;
   highlighted: boolean;
 };
 

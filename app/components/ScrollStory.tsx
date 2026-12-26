@@ -43,7 +43,7 @@ export default function ScrollStory() {
     <section
       ref={sectionRef}
       aria-label="Werkwijze"
-      className="relative ml-[calc(50%-50vw)] w-screen bg-background text-foreground [--background:#0f0f0f] [--foreground:#ffffff]"
+      className="relative full-bleed bg-background text-foreground [--background:#0f0f0f] [--foreground:#ffffff]"
       style={{ height: reduced ? "auto" : `${steps.length * 60 + 40}vh` }}
     >
       <div
