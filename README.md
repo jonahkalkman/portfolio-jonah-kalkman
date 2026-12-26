@@ -52,7 +52,7 @@ The site then runs on [localhost:3000](http://localhost:3000).
 
 ### Languages
 
-Dutch has no language in its addresses (`/work`), English starts with `/en` (`/en/work`). Both JSON files have the same structure, and the build fails when a text is missing in English. Keep placeholders like `{company}` in place.
+Dutch has no language in its addresses (`/work`), English starts with `/en` (`/en/work`). `proxy.ts` takes care of that. Both JSON files have the same structure, and the build fails when a text is missing in English. Keep placeholders like `{company}` in place.
 
 ### Adding a project
 

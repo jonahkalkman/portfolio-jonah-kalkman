@@ -17,7 +17,7 @@ export function localePath(locale: Locale, path: string) {
 }
 
 /**
- * The opposite of `localePath`. Also takes the /nl that next.config.ts adds
+ * The opposite of `localePath`. Also takes the /nl that proxy.ts adds
  * behind the scenes, which is the path components see while prerendering.
  */
 export function splitLocale(pathname: string) {
